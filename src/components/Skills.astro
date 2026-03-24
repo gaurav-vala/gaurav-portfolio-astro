@@ -1,0 +1,49 @@
+---
+import { TECH_ICONS } from "@/components/tech-icons";
+import TechIconComponent from "@/components/TechIconComponent";
+
+const skillsList: string[] = [
+  "AstroJS",
+  "Figma",
+  "Git/Github",
+  "HTML/CSS",
+  "SCSS",
+  "JavaScript",
+  "ReactJs",
+  "NextJs",
+  "Tanstack Ecosystem",
+  "Redux/Redux Toolkit",
+  "Motion (Framer)",
+  "Vercel",
+  "Express JS",
+  "Markdown",
+  "MongoDB",
+  "TailwindCSS",
+  "ShadCn",
+  "Postman",
+];
+---
+
+<section class="py-8 lg:py-10">
+  <div class="container">
+    <h2 class="text-custom-red text-4xl italic tracking-tighter font-bold">
+      tech i work with
+    </h2>
+
+    <div class="pt-6 flex flex-wrap gap-1.5 lg:gap-3">
+      {
+        skillsList.map((skill) => {
+          const TechIcon = TECH_ICONS[skill];
+          return (
+            <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-700 px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm lg:text-base">
+              <span class="flex items-center justify-center size-4 text-white">
+                <TechIconComponent client:load icon={TechIcon} />
+              </span>
+              <span>{skill}</span>
+            </p>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

@@ -1,29 +1,40 @@
 ---
-const navItems: Array<{ name: string; link: string }> = [
-  { name: "Home", link: "/" },
-  { name: "About", link: "/about" },
+import MobileMenu from "@/components/utils/MobileMenu";
+
+type NavItemsProps = {
+  name: string;
+  link: string;
+};
+const navItems: NavItemsProps[] = [
   { name: "Projects", link: "/projects" },
   { name: "Blogs", link: "/blogs" },
   { name: "Notes", link: "/notes" },
   { name: "Experience", link: "/experience" },
   { name: "Uses", link: "/uses" },
 ];
+
+const currentPath = Astro.url.pathname;
+const opentowork: boolean = true;
 ---
 
 <header class="py-4">
   <div class="flex items-center justify-between">
     <a
       href="/"
-      class="block font-instrument italic text-3xl tracking-tight font-black"
-      >gaurav</a
-    >
-    <ul class="flex items-center gap-1">
+      class="flex items-center gap-4 font-instrument italic text-3xl tracking-tight font-black"
+      >gaurav
+    </a>
+    <ul class="hidden lg:flex items-center gap-1">
       {
         navItems.map((navItem) => (
           <li>
             {" "}
             <a
-              class="block py-2 px-3 hover:bg-neutral-800 transition-colors duration-300 rounded-2xl"
+              class={`block py-2 px-3 transition-colors duration-300 rounded-xl border border-dashed ${
+                currentPath === navItem.link
+                  ? "border-neutral-700! hover:bg-neutral-800"
+                  : "hover:bg-neutral-800 border-transparent"
+              }`}
               href={navItem.link}
             >
               {navItem.name}
@@ -32,5 +43,9 @@ const navItems: Array<{ name: string; link: string }> = [
         ))
       }
     </ul>
+
+    <div class="lg:hidden flex items-center gap-1 text-white">
+      <MobileMenu navItems={navItems} client:load />
+    </div>
   </div>
 </header>

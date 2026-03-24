@@ -1,5 +1,7 @@
 ---
+import { TooltipProvider } from "@/components/ui/tooltip";
 import Nav from "../components/Nav.astro";
+import "../styles/global.css";
 ---
 
 <!doctype html>
@@ -10,12 +12,14 @@ import Nav from "../components/Nav.astro";
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro Basics</title>
+    <title>Gaurav</title>
   </head>
-  <body class="bg-neutral-900 text-white">
+  <body class="bg-neutral-950 text-white">
     <div class="container mx-auto px-5">
-      <Nav />
-      <slot />
+      <TooltipProvider closeDelay={200}>
+        <Nav />
+        <slot />
+      </TooltipProvider>
     </div>
   </body>
 </html>

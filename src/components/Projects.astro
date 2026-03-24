@@ -1,0 +1,74 @@
+---
+import { projectList } from "@/data/projects";
+import { Icon } from "@iconify/react";
+---
+
+<section class="py-6 lg:py-10">
+  <h2 class="text-custom-red text-4xl italic tracking-tighter font-bold">
+    projects
+  </h2>
+  <div class="pt-6 space-y-5 divide-y">
+    {
+      projectList.map(
+        (project) =>
+          project.projectFeatured && (
+            <div class="pb-5 border-b-neutral-800">
+              <h3 class="text-3xl">{project.projectName}</h3>
+              <p class="pt-2 lg:text-base text-neutral-400">
+                {project.projectDescription}
+              </p>
+              {project.projectTech.length > 0 && (
+                <>
+                  <p class="pt-2 text-sm text-[#3a96dd] font-mono!">
+                    [
+                    {project.projectTech.map((item, index) => (
+                      <>
+                        <span class="inline uppercase tracking-tighter">
+                          {item}
+                        </span>
+                        {index !== project.projectTech.length - 1 && (
+                          <span> ,</span>
+                        )}
+                      </>
+                    ))}
+                    ]
+                  </p>
+                </>
+              )}
+              <div class="flex items-center gap-2 pt-3">
+                {project.projectLiveLink && (
+                  <a
+                    href={project.projectLiveLink}
+                    class="font-inter tracking-[-1px]! border border-dashed border-neutral-700 px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out"
+                  >
+                    <Icon
+                      icon="lineicons:link-2-angular-right"
+                      width="18"
+                      height="18"
+                      client:load
+                    />{" "}
+                    Live Link
+                  </a>
+                )}
+
+                {project.projectGithubLink && (
+                  <a
+                    href={project.projectGithubLink}
+                    class="font-inter tracking-[-1px]! border border-dashed border-neutral-700 px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out"
+                  >
+                    <Icon
+                      icon="lineicons:github"
+                      width="18"
+                      height="18"
+                      client:load
+                    />{" "}
+                    Github Link
+                  </a>
+                )}
+              </div>
+            </div>
+          ),
+      )
+    }
+  </div>
+</section>

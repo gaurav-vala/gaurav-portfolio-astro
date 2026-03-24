@@ -1,9 +1,21 @@
 ---
+import Skills from "@/components/Skills.astro";
 import Hero from "../components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
+import Github from "@/components/utils/Github";
+import Experience from "@/components/Experience.astro";
+import Projects from "@/components/Projects.astro";
+import Blogs from "@/components/Blogs.astro";
+import Footer from "@/components/Footer.astro";
 ---
 
 <Layout>
   <Hero />
+  <Skills />
+  <Experience />
+  <Projects />
+  <Blogs />
+  <Github client:only />
+  <Footer />
 </Layout>
