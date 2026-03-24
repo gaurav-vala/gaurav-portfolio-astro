@@ -30,6 +30,10 @@ import Tanstack from "@/components/techicons/Tanstack";
 import Redux from "@/components/techicons/Redux";
 import Markdown from "@/components/techicons/Markdown";
 import HubSpot from "@/components/techicons/HubSpot";
+import CloudFlare from "@/components/techicons/CloudFlare";
+import Razorpay from "@/components/techicons/Razorpay";
+import Resend from "@/components/techicons/Resend";
+import Mongoose from "@/components/techicons/Mongoose";
 
 import IconAstroJs from "@/components/techicons/Astro";
 
@@ -68,6 +72,7 @@ export const TECH_ICONS: Record<string, React.ComponentType<{ className?: string
     "NodeJS": NodeJs,
     "NestJs": NestJs,
     "Nest.js": NestJs,
+    "Mongoose": Mongoose,
     "Express": ExpressJs,
     "Express.js": ExpressJs,
     "Express JS": ExpressJs,
@@ -79,6 +84,7 @@ export const TECH_ICONS: Record<string, React.ComponentType<{ className?: string
     "MongoDB": MongoDB,
     "PostgreSQL": PostgreSQL,
     "Prisma": Prisma,
+    "Cloudflare R2": CloudFlare,
 
     // Cloud & Tools
     "Git/Github": GithubIcon,
@@ -95,4 +101,6 @@ export const TECH_ICONS: Record<string, React.ComponentType<{ className?: string
     "Tanstack Ecosystem": Tanstack,
     "Markdown": Markdown,
     "HubSpot": HubSpot,
+    "Razorpay": Razorpay,
+    "Resend Mail": Resend,
 };

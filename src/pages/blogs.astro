@@ -1,0 +1,19 @@
+---
+import { BlogsList } from "@/components/utils/BlogsList";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout>
+  <section class="py-8 lg:py-10">
+    <h1 class="text-4xl italic font-black text-custom-red">My Blogs</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+      I write blogs time to time, just for my own reference which helps when I
+      want to look for something. I write and post them on <span
+        class="text-custom-red">Hashnode</span
+      > and <span class="text-custom-red">DEV.to</span>
+    </p>
+  </section>
+  <section>
+    <BlogsList count={50} />
+  </section>
+</Layout>

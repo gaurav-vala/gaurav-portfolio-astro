@@ -1,0 +1,80 @@
+---
+import { TECH_ICONS } from "@/components/tech-icons";
+import TechIconComponent from "@/components/TechIconComponent";
+import { projectList } from "@/data/projects";
+import Layout from "@/layouts/Layout.astro";
+import { Icon } from "@iconify/react";
+---
+
+<Layout>
+  <section class="py-8 lg:py-10">
+    <h1 class="text-4xl italic font-black text-custom-red">My Projects</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+      I am exploring new things and building stuff. Here are some of the
+      projects I have worked on. Most of the time I am either curious or trying
+      to solve some problem I have.
+    </p>
+  </section>
+  <section>
+    <div class="pt-2 space-y-5">
+      {
+        projectList.map((project) => (
+          <div class="pb-5 bg-neutral-900/40 p-4 rounded-2xl">
+            <h3 class="text-3xl">{project.projectName}</h3>
+            {project.projectTech.length > 0 && (
+              <>
+                <div class="pt-3 flex flex-wrap gap-1.5 lg:gap-3">
+                  {project.projectTech.map((skill) => {
+                    const TechIcon = TECH_ICONS[skill];
+                    return (
+                      <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-700 py-1 px-2 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm">
+                        <span class="flex items-center justify-center size-4 text-white">
+                          <TechIconComponent client:load icon={TechIcon} />
+                        </span>
+                        <span>{skill}</span>
+                      </p>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            <p class="pt-3 lg:text-base text-neutral-400">
+              {project.projectDescription}
+            </p>
+            <div class="flex items-center gap-2 pt-3">
+              {project.projectLiveLink && (
+                <a
+                  href={project.projectLiveLink}
+                  class="font-inter tracking-[-1px]! px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out bg-neutral-100 text-black hover:text-neutral-100"
+                >
+                  <Icon
+                    icon="lineicons:link-2-angular-right"
+                    width="18"
+                    height="18"
+                    client:load
+                  />{" "}
+                  Live Link
+                </a>
+              )}
+
+              {project.projectGithubLink && (
+                <a
+                  href={project.projectGithubLink}
+                  class="font-inter tracking-[-1px]! px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out bg-neutral-100 text-black hover:text-neutral-100"
+                >
+                  <Icon
+                    icon="lineicons:github"
+                    width="18"
+                    height="18"
+                    client:load
+                  />{" "}
+                  Github Link
+                </a>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

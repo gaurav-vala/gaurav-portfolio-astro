@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 @import "inter-ui/inter.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -159,4 +160,176 @@ h6 {
   html {
     @apply font-sans;
   }
+}
+
+/* ============================================================
+   HIGHLIGHT.JS — CATPPUCCIN MOCHA THEME
+   ============================================================ */
+
+pre:has(code.hljs) {
+  position: relative;
+  margin: 2rem 0;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e1e2e;
+  border: 1px solid rgba(205, 214, 244, 0.08);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Language badge header bar */
+pre:has(code.hljs)::before {
+  content: attr(data-lang);
+  display: block;
+  padding: 0.45rem 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6c7086;
+  background: rgba(17, 17, 27, 0.9);
+  border-bottom: 1px solid rgba(205, 214, 244, 0.06);
+}
+
+code.hljs {
+  display: block;
+  padding: 1.25rem 1.5rem !important;
+  font-family:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #cdd6f4;
+  background: transparent;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Inline code */
+:not(pre) > code:not(.hljs) {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.84em;
+  background: rgba(137, 180, 250, 0.1);
+  color: #89b4fa;
+  border: 1px solid rgba(137, 180, 250, 0.2);
+  border-radius: 5px;
+  padding: 0.15em 0.45em;
+  white-space: nowrap;
+}
+
+/* Copy button */
+.hljs-copy-btn {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.22rem 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #45475a;
+  background: transparent;
+  border: 1px solid rgba(69, 71, 90, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
+  z-index: 10;
+}
+
+.hljs-copy-btn:hover {
+  color: #cdd6f4;
+  border-color: rgba(205, 214, 244, 0.3);
+  background: rgba(205, 214, 244, 0.05);
+}
+
+.hljs-copy-btn.copied {
+  color: #a6e3a1;
+  border-color: rgba(166, 227, 161, 0.35);
+  background: rgba(166, 227, 161, 0.07);
+}
+
+/* ── highlight.js Token Colors (Catppuccin Mocha) ── */
+.hljs-comment,
+.hljs-quote {
+  color: #585b70;
+  font-style: italic;
+}
+
+.hljs-variable,
+.hljs-template-variable,
+.hljs-attribute,
+.hljs-tag,
+.hljs-name,
+.hljs-regexp,
+.hljs-link,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #f38ba8; /* red */
+}
+
+.hljs-number,
+.hljs-meta,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params {
+  color: #fab387; /* peach */
+}
+
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet {
+  color: #a6e3a1; /* green */
+}
+
+.hljs-title,
+.hljs-section {
+  color: #89b4fa; /* blue */
+  font-weight: 600;
+}
+
+.hljs-keyword,
+.hljs-selector-tag {
+  color: #cba6f7; /* mauve */
+}
+
+.hljs-deletion {
+  color: #f38ba8;
+}
+
+.hljs-addition {
+  color: #a6e3a1;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}
+
+.hljs-attr {
+  color: #89b4fa; /* blue */
+}
+
+.hljs-property {
+  color: #cdd6f4;
+}
+
+.hljs-punctuation {
+  color: #cdd6f4;
+}
+
+.hljs-operator {
+  color: #89dceb; /* sky */
 }

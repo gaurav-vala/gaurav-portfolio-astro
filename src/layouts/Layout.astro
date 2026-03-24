@@ -2,23 +2,19 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Nav from "../components/Nav.astro";
 import "../styles/global.css";
+import Footer from "@/components/Footer.astro";
+import CommonHeader from "@/components/utils/CommonHeader.astro";
 ---
 
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Gaurav</title>
-  </head>
+  <CommonHeader />
   <body class="bg-neutral-950 text-white">
     <div class="container mx-auto px-5">
       <TooltipProvider closeDelay={200}>
-        <Nav />
+        <Nav transition:persist />
         <slot />
+        <Footer />
       </TooltipProvider>
     </div>
   </body>

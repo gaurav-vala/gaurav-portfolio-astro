@@ -8,6 +8,9 @@ import react from "@astrojs/react";
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
+    ssr: {
+      noExternal: ["highlight.js"],
+    },
   },
 
   integrations: [react()],

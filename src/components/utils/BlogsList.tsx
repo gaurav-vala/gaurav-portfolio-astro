@@ -65,7 +65,7 @@ export const BlogsList = async ({
         }
 
         return (
-            <ul className="space-y-2.5 lg:space-y-4">
+            <ul className="space-y-2.5 lg:space-y-4 divide-y divide-neutral-800">
                 {posts.map((post) => (
                     <li className="py-1" key={post.id}>
                         <a
@@ -73,7 +73,7 @@ export const BlogsList = async ({
                             href={`/posts/${post.slug}`}
                         >
                             <p className="text-lg">
-                                <span className="font-instrument text-xl lg:text-2xl">{post.title}</span>
+                                <span className="font-instrument text-2xl">{post.title}</span>
                                 <span className="block text-xs text-neutral-600">
                                     {new Date(post.publishedAt).toLocaleDateString("en-us", {
                                         weekday: "long",

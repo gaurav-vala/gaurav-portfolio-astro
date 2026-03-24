@@ -1,0 +1,134 @@
+---
+import { query } from "@/lib/hashnode";
+import BlogContent from "@/components/BlogContent";
+import Layout from "@/layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  // Fetch all posts from Hashnode
+  const res = await query({
+    query: `
+      query($host: String!, $count: Int!) {
+        publication(host: $host) {
+          posts(first: $count) {
+            edges {
+              node {
+                slug
+                title
+              }
+            }
+          }
+        }
+      }
+    `,
+    variables: {
+      host: "gauravvala.hashnode.dev",
+      count: 50,
+    },
+  });
+
+  const posts = res?.data?.publication?.posts?.edges || [];
+
+  return posts.map((edge: { node: { slug: string; title: string } }) => ({
+    params: { postid: edge.node.slug },
+    props: { slug: edge.node.slug },
+  }));
+}
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.props as Props;
+
+// Fetch single post content
+const res = await query({
+  query: `
+    query($host: String!, $slug: String!) {
+      publication(host: $host) {
+        post(slug: $slug) {
+          title
+          subtitle
+          publishedAt
+          coverImage {
+            url
+          }
+          author {
+            name
+            profilePicture
+          }
+          content {
+            html
+          }
+        }
+      }
+    }
+  `,
+  variables: {
+    host: "gauravvala.hashnode.dev",
+    slug: slug,
+  },
+});
+
+const post = res?.data?.publication?.post;
+
+if (!post) {
+  return Astro.redirect("/blogs");
+}
+---
+
+<Layout>
+  <article class="py-10">
+    {
+      post.coverImage?.url && (
+        <img
+          src={post.coverImage.url}
+          alt={post.title}
+          class="w-full rounded-xl mb-6 max-h-96 object-cover"
+        />
+      )
+    }
+
+    <header class="mb-8">
+      <h1 class="text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+        {post.title}
+      </h1>
+
+      {
+        post.subtitle && (
+          <p class="text-lg text-neutral-400 mb-4">{post.subtitle}</p>
+        )
+      }
+
+      <div class="flex items-center gap-4 text-sm text-neutral-400">
+        {
+          post.author?.profilePicture && (
+            <img
+              src={post.author.profilePicture}
+              alt={post.author.name}
+              class="w-10 h-10 rounded-full"
+            />
+          )
+        }
+        <div>
+          <p class="font-semibold text-white">{post.author?.name}</p>
+          <p>
+            {
+              new Date(post.publishedAt).toLocaleDateString("en-us", {
+                weekday: "long",
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+              })
+            }
+          </p>
+        </div>
+      </div>
+    </header>
+
+    {
+      post.content?.html && (
+        <BlogContent content={post.content.html} client:load />
+      )
+    }
+  </article>
+</Layout>

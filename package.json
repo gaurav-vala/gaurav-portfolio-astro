@@ -21,9 +21,11 @@
     "astro": "^6.0.8",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "highlight.js": "^11.11.1",
     "inter-ui": "^4.1.1",
     "lucide": "^1.0.0-rc.1",
     "lucide-react": "^1.0.0",
+    "prismjs": "^1.30.0",
     "react": "^19.2.4",
     "react-activity-calendar": "^3.1.1",
     "react-dom": "^19.2.4",
@@ -34,6 +36,7 @@
     "vaul": "^1.1.2"
   },
   "devDependencies": {
-    "@iconify/react": "^6.0.2"
+    "@iconify/react": "^6.0.2",
+    "@tailwindcss/typography": "^0.5.19"
   }
 }

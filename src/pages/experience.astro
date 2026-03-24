@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+import { experiences } from "@/data/workexperience";
+import { TECH_ICONS } from "@/components/tech-icons";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import TechIconComponent from "@/components/TechIconComponent";
+---
+
+<Layout>
+  <section class="py-8 lg:py-10">
+    <h1 class="text-4xl italic font-black text-custom-red">Experience</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+      This is a showcase of my professional experience, and although it is not
+      much, I certainly am sure I have learned quite a lot.
+    </p>
+  </section>
+  <section class="pt-4 space-y-3">
+    {
+      experiences.map((experience, index) => (
+        <div class="bg-neutral-900/40 rounded-2xl border-0!">
+          <div class="p-4! items-center flex justify-between">
+            <div>
+              <h3 class="font-inter! font-normal text-base lg:text-lg">
+                {experience.companyName}
+              </h3>
+              <p class="font-mono font-extralight text-xs lg:text-sm uppercase text-neutral-500">
+                Web Designer/Developer
+              </p>
+            </div>
+            <div class="text-right">
+              <h3 class="font-inter! font-extralight text-[10px] lg:text-sm uppercase text-neutral-400">
+                {experience.comapanyTimeline}
+              </h3>
+              <p class="font-mono font-extralight text-[10px] lg:text-sm uppercase text-neutral-400">
+                {experience.comapanyLocation}
+              </p>
+            </div>
+          </div>
+          <div class="p-1.5">
+            <div class="p-2 bg-neutral-900 rounded-xl">
+              <ul class="space-y-2 text-sm lg:text-base list-disc pl-6 text-neutral-400">
+                {experience.comapanyBackground.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+
+              <p class="pt-2.5 mb-2!">Tech I worked with</p>
+              <div class="flex flex-wrap gap-2 items-center space-y-0!">
+                {experience.skills.map((skill) => {
+                  const TechIcon = TECH_ICONS[skill];
+                  return (
+                    <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-700 py-1 px-2 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm">
+                      <span class="flex items-center justify-center size-4 text-white">
+                        <TechIconComponent client:load icon={TechIcon} />
+                      </span>
+                      <span>{skill}</span>
+                    </p>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+</Layout>
