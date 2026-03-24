@@ -1,46 +1,59 @@
-# Astro Starter Kit: Basics
+# gaurav vala — portfolio
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio and blog built with Astro, React, and Tailwind CSS v4. A minimal, fast site to share my work, writing, and interests.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## ✦ Stack
 
-## 🚀 Project Structure
+| Layer             | Tech                                                             |
+| ----------------- | ---------------------------------------------------------------- |
+| Framework         | [Astro 5](https://astro.build)                                   |
+| UI Components     | [React 19](https://react.dev)                                    |
+| Styling           | [Tailwind CSS v4](https://tailwindcss.com) + Vanilla CSS         |
+| UI Primitives     | [shadcn/ui](https://ui.shadcn.com)                               |
+| Blog              | [Hashnode API](https://apidocs.hashnode.com) (GraphQL)           |
+| Code Highlighting | [highlight.js](https://highlightjs.org) — Catppuccin Mocha theme |
+| Icons             | [Iconify](https://iconify.design)                                |
+| Fonts             | Inter Variable, Instrument Serif, JetBrains Mono                 |
+| Deployment        | [Vercel](https://vercel.com)                                     |
 
-Inside of your Astro project, you'll see the following folders and files:
+## 📁 Project Structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+├── assets/          # Static images (profile picture etc.)
+├── components/
+│   ├── utils/       # Client-side React components (BlogsList, Github, etc.)
+│   ├── BlogContent.tsx   # highlight.js powered blog renderer
+│   ├── Hero.astro
+│   ├── Projects.astro
+│   ├── Skills.astro
+│   ├── Experience.astro
+│   └── ...
+├── data/            # Static data (projects list, etc.)
+├── layouts/         # Base Layout wrapper
+├── lib/             # Hashnode GraphQL client
+├── pages/
+│   ├── index.astro  # Home
+│   ├── blogs.astro  # Blog listing
+│   └── posts/
+│       └── [postid].astro   # Dynamic blog post pages
+└── styles/
+    └── global.css   # Design tokens, Tailwind config, hljs theme
 ```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
 
 ## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
+```bash
+npm install       # Install dependencies
+npm run dev       # Start dev server → localhost:4321
+npm run build     # Production build → ./dist/
+npm run preview   # Preview production build locally
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 🔗 Links
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Site** → [gauravvala.vercel.app](https://gauravvala.vercel.app)
+- **Blog** → [gauravvala.hashnode.dev](https://gauravvala.hashnode.dev)
+- **LinkedIn** → [linkedin.com/in/gaurav-vala](https://linkedin.com/in/gaurav-vala)
+- **GitHub** → [github.com/gaurav-vala](https://github.com/gaurav-vala)
+- **X** → [@hokoridev](https://x.com/hokoridev)
