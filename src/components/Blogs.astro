@@ -1,5 +1,31 @@
 ---
 import { BlogsList } from "./utils/BlogsList";
+import { query } from "@/lib/hashnode";
+
+const res = await query({
+  query: `
+    query($host: String!, $count: Int!) {
+      publication(host: $host) {
+        posts(first: $count) {
+          edges {
+            node {
+              coverImage { url }
+              id
+              publishedAt
+              slug
+              title
+            }
+          }
+        }
+      }
+    }
+  `,
+  variables: { host: "gauravvala.hashnode.dev", count: 10 },
+});
+
+const posts = (res?.data?.publication?.posts?.edges ?? []).map(
+  (edge: { node: any }) => edge.node
+);
 ---
 
 <section class="py-6 lg:py-10 pt-0!">
@@ -7,6 +33,7 @@ import { BlogsList } from "./utils/BlogsList";
     blogs i wrote
   </h2>
   <div class="pt-6">
-    <BlogsList />
+    <BlogsList posts={posts} />
   </div>
 </section>
+

@@ -1,6 +1,32 @@
 ---
 import { BlogsList } from "@/components/utils/BlogsList";
+import { query } from "@/lib/hashnode";
 import Layout from "@/layouts/Layout.astro";
+
+const res = await query({
+  query: `
+    query($host: String!, $count: Int!) {
+      publication(host: $host) {
+        posts(first: $count) {
+          edges {
+            node {
+              coverImage { url }
+              id
+              publishedAt
+              slug
+              title
+            }
+          }
+        }
+      }
+    }
+  `,
+  variables: { host: "gauravvala.hashnode.dev", count: 50 },
+});
+
+const posts = (res?.data?.publication?.posts?.edges ?? []).map(
+  (edge: { node: any }) => edge.node
+);
 ---
 
 <Layout>
@@ -14,6 +40,7 @@ import Layout from "@/layouts/Layout.astro";
     </p>
   </section>
   <section>
-    <BlogsList count={50} />
+    <BlogsList posts={posts} />
   </section>
 </Layout>
+

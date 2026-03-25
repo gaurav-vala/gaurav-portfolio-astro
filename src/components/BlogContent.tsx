@@ -79,7 +79,7 @@ export default function BlogContent({
     return (
         <div
             ref={contentRef}
-            className={`prose prose-invert prose-xl prose-headings:font-normal! prose-headings:text-custom-red prose-headings:italic max-w-full! ${className}`}
+            className={`prose prose-invert lg:prose-lg prose-headings:font-normal! prose-headings:text-custom-red prose-headings:italic max-w-full! ${className}`}
             dangerouslySetInnerHTML={{ __html: content }}
         />
     );

@@ -1,14 +1,42 @@
 ---
 import { ClientRouter } from "astro:transitions";
+
+// Replace with your actual deployed URL in astro.config.mjs
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL("/og-image.png", Astro.site);
 ---
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="icon" href="/favicon.ico" />
   <meta name="generator" content={Astro.generator} />
 
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+
+  <title>Gaurav | Frontend Developer</title>
+  <meta name="title" content="Gaurav" />
+  <meta
+    name="description"
+    content="Frontend Developer and Web Designer specializing in React and Astro."
+  />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content="Gaurav" />
+  <meta
+    property="og:description"
+    content="Portfolio of Gaurav, a Frontend Developer."
+  />
+  <meta property="og:image" content={ogImageURL} />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content={canonicalURL} />
+  <meta property="twitter:title" content="Gaurav" />
+  <meta
+    property="twitter:description"
+    content="Portfolio of Gaurav, a Frontend Developer."
+  />
+  <meta property="twitter:image" content={ogImageURL} />
+
   <ClientRouter />
-  <title>Gaurav</title>
 </head>

@@ -1,0 +1,281 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { Icon } from "@iconify/react";
+
+const sections = [
+  {
+    title: "Editor + Browser",
+    icon: "lucide:laptop",
+    items: [
+      {
+        name: "VS Code",
+        desc: "My primary code editor. GitHub Dark theme keeps it easy on the eyes during long sessions.",
+        icon: "simple-icons:visualstudiocode",
+        tag: "Editor",
+      },
+      {
+        name: "Fira Code",
+        desc: "Font with ligature support. Makes operators and arrows look crisp and readable.",
+        icon: "lucide:code-xml",
+        tag: "Font",
+      },
+      {
+        name: "Helium Icon Theme",
+        desc: "Icon theme for VS Code. Clean, minimal file icons that don't distract.",
+        icon: "lucide:image",
+        tag: "Theme",
+      },
+      {
+        name: "GitHub Dark Theme",
+        desc: "The color theme I run daily. It's familiar, legible, and easy on the eyes.",
+        icon: "simple-icons:github",
+        tag: "Theme",
+      },
+      {
+        name: "Prettier",
+        desc: "Code formatter that runs on save. Format on save is a must — no manual formatting.",
+        icon: "simple-icons:prettier",
+        tag: "Extension",
+      },
+      {
+        name: "Tailwind CSS IntelliSense",
+        desc: "Class hints for Tailwind. Autocomplete and hover previews are genuinely useful.",
+        icon: "simple-icons:tailwindcss",
+        tag: "Extension",
+      },
+      {
+        name: "Headwind",
+        desc: "Auto-sorts Tailwind classes on save. Keeps markup clean and consistent.",
+        icon: "lucide:wind",
+        tag: "Extension",
+      },
+      {
+        name: "Astro Support",
+        desc: "First-class Astro language support — syntax, completions, and formatting.",
+        icon: "simple-icons:astro",
+        tag: "Extension",
+      },
+      {
+        name: "Auto Rename Tag",
+        desc: "Renames matching HTML/JSX tags simultaneously. Saves a lot of tedious edits.",
+        icon: "lucide:tags",
+        tag: "Extension",
+      },
+      {
+        name: "Color Highlight",
+        desc: "Highlights color codes with their actual color inline in the editor.",
+        icon: "lucide:palette",
+        tag: "Extension",
+      },
+      {
+        name: "ES7+ React Snippets",
+        desc: "Shortcuts for React/Redux boilerplate. `rfc`, `rafce`, and friends.",
+        icon: "simple-icons:react",
+        tag: "Extension",
+      },
+      {
+        name: "Git Bash",
+        desc: "Default terminal inside VS Code. Unix-style commands on Windows — the way it should be.",
+        icon: "simple-icons:git",
+        tag: "Terminal",
+      },
+      {
+        name: "Brave",
+        desc: "Primary browser — though I switch to Chrome when Brave DevTools acts up.",
+        icon: "simple-icons:brave",
+        tag: "Browser",
+      },
+      {
+        name: "WhatFont",
+        desc: "Browser extension for identifying fonts on any webpage instantly.",
+        icon: "lucide:type",
+        tag: "Browser Ext",
+      },
+      {
+        name: "Page Ruler",
+        desc: "Pixel-perfect measurements directly in the browser. Essential for UI work.",
+        icon: "lucide:ruler",
+        tag: "Browser Ext",
+      },
+      {
+        name: "Page Screenshot",
+        desc: "Full-page screenshots without any extra setup.",
+        icon: "lucide:camera",
+        tag: "Browser Ext",
+      },
+    ],
+  },
+  {
+    title: "Design Apps",
+    icon: "lucide:pen-tool",
+    items: [
+      {
+        name: "Figma",
+        desc: "My go-to for UI design work. Still getting better at it, but it's become essential.",
+        icon: "simple-icons:figma",
+        tag: "Design",
+      },
+      {
+        name: "Photoshop",
+        desc: "Heavy lifting for graphics, photo edits, and anything that needs pixel control.",
+        icon: "simple-icons:adobephotoshop",
+        tag: "Design",
+      },
+      {
+        name: "Canva",
+        desc: "When I need something quick and don't want to open Photoshop. Lazy but effective.",
+        icon: "simple-icons:canva",
+        tag: "Design",
+      },
+    ],
+  },
+  {
+    title: "Misc Apps",
+    icon: "lucide:smartphone",
+    items: [
+      {
+        name: "Notion",
+        desc: "My second brain. Years of notes, references, and ideas — all in one place.",
+        icon: "simple-icons:notion",
+        tag: "Productivity",
+      },
+      {
+        name: "YT Music",
+        desc: "Recently switched over. The library integration is convenient for daily listening.",
+        icon: "simple-icons:youtubemusic",
+        tag: "Music",
+      },
+      {
+        name: "BlackEx Player",
+        desc: "Local music player for downloaded songs. Keeps the offline library organized.",
+        icon: "lucide:music-4",
+        tag: "Music",
+      },
+      {
+        name: "VLC",
+        desc: "The classic. Plays every format, no questions asked.",
+        icon: "simple-icons:vlcmediaplayer",
+        tag: "Media",
+      },
+      {
+        name: "CrunchyRoll",
+        desc: "The anime app. Seasonal shows and catching up on backlog.",
+        icon: "simple-icons:crunchyroll",
+        tag: "Anime",
+      },
+      {
+        name: "Mihon",
+        desc: "Manga reader on Android. Covers the bulk of my manga reading.",
+        icon: "lucide:book-open",
+        tag: "Manga",
+      },
+      {
+        name: "ReadEra",
+        desc: "eBook and PDF reader on phone. Clean and no-nonsense reading experience.",
+        icon: "lucide:book-text",
+        tag: "Books",
+      },
+    ],
+  },
+];
+---
+
+<Layout>
+  <!-- Page Header -->
+  <section class="py-8 lg:py-10">
+    <h1 class="text-4xl italic font-black text-custom-red">Uses</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+      A living list of the software, tools, and apps I use day-to-day — for
+      coding, design, and everything else.
+    </p>
+  </section>
+
+  <!-- Sections -->
+  <div class="space-y-12 pb-16">
+    {
+      sections.map((section) => (
+        <section>
+          {/* Section heading */}
+          <div class="flex items-center gap-3 mb-6 mt-6">
+            <span class="flex items-center justify-center size-8 rounded-lg bg-neutral-800 border border-dashed border-neutral-700 text-custom-red">
+              <Icon icon={section.icon} width="16" height="16" client:load />
+            </span>
+            <h2 class="text-2xl lg:text-3xl italic font-bold tracking-tight">
+              {section.title}
+            </h2>
+          </div>
+
+          {/* Cards grid */}
+          <div class="lg:space-y-6 space-y-4">
+            {section.items.map((item) => (
+              <div class="group flex items-start gap-4 bg-neutral-900/40 hover:bg-neutral-900/60 transition-colors duration-300 rounded-2xl p-3 lg:p-5">
+                {/* Icon */}
+                <div class="shrink-0 mt-0.5">
+                  <span class="flex items-center justify-center size-12 rounded-xl bg-neutral-950 border border-dashed border-neutral-800 text-neutral-300 group-hover:text-custom-red group-hover:border-custom-red/30 transition-colors duration-300 shadow-inner">
+                    <Icon icon={item.icon} width="22" height="22" client:load />
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <h3 class="text-white text-lg tracking-tight">
+                      {item.name}
+                    </h3>
+                    <span class="text-[11px] font-mono tracking-tighter px-2 py-0.5 rounded-md bg-neutral-950 border border-neutral-800 text-neutral-400">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <p class="text-sm text-neutral-400 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Special Settings Block for Editor Section */}
+          {section.title === "Editor + Browser" && (
+            <div class="mt-6 p-5 rounded-2xl bg-[#1e1e2e]/90 border border-dashed border-[#cba6f7]/20 shadow-lg">
+              <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
+                <span class="text-sm font-mono text-neutral-400 flex items-center gap-2">
+                  <Icon
+                    icon="lucide:settings"
+                    width="16"
+                    height="16"
+                    client:load
+                  />
+                  settings.json
+                </span>
+                <span class="text-xs uppercase font-bold tracking-widest text-[#cba6f7]">
+                  VS Code
+                </span>
+              </div>
+              <pre class="overflow-x-auto text-[13.5px] leading-relaxed font-mono text-[#cdd6f4]">
+                <code>
+                  {`
+{
+  "workbench.colorTheme": "GitHub Dark",
+  "editor.fontFamily": "'Fira Code'",
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 1.6,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "window.zoomLevel": 1,
+  "workbench.iconTheme": "helium-icon-theme",
+  "editor.linkedEditing": true,
+  "editor.stickyScroll.scrollWithEditor": false,
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "git.autofetch": true,
+  "javascript.updateImportsOnFileMove.enabled": "always"
+}
+                  `}
+                </code>
+              </pre>
+            </div>
+          )}
+        </section>
+      ))
+    }
+  </div>
+</Layout>

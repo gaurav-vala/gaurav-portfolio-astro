@@ -18,10 +18,10 @@ type NavItemsProps = {
 const MobileMenu = ({ navItems }: { navItems: NavItemsProps[] }) => {
     return (
         <Drawer>
-            <DrawerTrigger className="border rounded-lg p-1 border-neutral-600 bg-neutral-800">
+            <DrawerTrigger className="rounded-lg p-1 bg-neutral-900">
                 <Icon icon="lineicons:menu-meatballs-1" width="25" height="24" />
             </DrawerTrigger>
-            <DrawerContent className="bg-neutral-800 border-neutral-950">
+            <DrawerContent className="bg-neutral-800 border-0!">
                 <DrawerHeader>
                     <DrawerTitle className="text-2xl" hidden>Gaurav</DrawerTitle>
                     <DrawerDescription hidden></DrawerDescription>
@@ -33,7 +33,7 @@ const MobileMenu = ({ navItems }: { navItems: NavItemsProps[] }) => {
                             <li className="w-full">
                                 {" "}
                                 <a
-                                    className="block text-center border border-dashed border-neutral-600 w-full p-3 hover:bg-neutral-800 transition-colors duration-300 rounded-xl bg-neutral-950/40"
+                                    className="block text-center w-full p-2 hover:bg-neutral-800 transition-colors duration-300 rounded-xl bg-neutral-950/40"
                                     href={navItem.link}
                                 >
                                     {navItem.name}
