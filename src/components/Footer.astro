@@ -1,4 +1,5 @@
 ---
+import { PERSONAL } from "../config";
 const year = new Date();
 ---
 
@@ -6,11 +7,11 @@ const year = new Date();
   <p class="text-sm text-center text-neutral-500 pb-2">
     I am constantly exploring different technologies and project, if you have
     any idea you want to work on you can <a
-      href="mailto:gauravvala492@gmail.com"
+      href={`mailto:${PERSONAL.contactEmail}`}
       class="text-custom-red">contact me</a
     >, and we can explore how we can convert your idea into a product!
   </p>
   <p class="text-center text-neutral-400">
-    © {year.getFullYear()} | Gaurav
+    © {year.getFullYear()} | {PERSONAL.name}
   </p>
 </footer>

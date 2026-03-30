@@ -1,5 +1,6 @@
 ---
 import MobileMenu from "@/components/utils/MobileMenu";
+import { PERSONAL } from "../config";
 
 type NavItemsProps = {
   name: string;
@@ -22,7 +23,7 @@ const opentowork: boolean = true;
     <a
       href="/"
       class="flex items-center gap-4 font-instrument italic text-3xl tracking-tight font-black"
-      >gaurav
+      >{PERSONAL.name}
     </a>
     <ul class="hidden lg:flex items-center gap-1">
       {

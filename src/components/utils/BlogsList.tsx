@@ -28,6 +28,7 @@ export const BlogsList = ({ posts }: BlogsListProps) => {
                     <a
                         className="flex items-center justify-between hover:text-custom-red transition-colors"
                         href={`/posts/${post.slug}`}
+                        style={{ viewTransitionName: `post-${post.id}` }}
                     >
                         <p className="text-lg">
                             <span className="font-instrument text-2xl">{post.title}</span>

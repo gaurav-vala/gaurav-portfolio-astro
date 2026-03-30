@@ -197,6 +197,10 @@ pre:has(code.hljs) {
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
+.prose :not(pre) > code {
+  white-space: normal !important;
+}
+
 /* Language badge header bar */
 pre:has(code.hljs)::before {
   content: attr(data-lang);

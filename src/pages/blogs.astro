@@ -2,6 +2,7 @@
 import { BlogsList } from "@/components/utils/BlogsList";
 import { query } from "@/lib/hashnode";
 import Layout from "@/layouts/Layout.astro";
+import { HASHNODE } from "@/config";
 
 const res = await query({
   query: `
@@ -21,7 +22,7 @@ const res = await query({
       }
     }
   `,
-  variables: { host: "gauravvala.hashnode.dev", count: 50 },
+  variables: { host: HASHNODE.host, count: HASHNODE.postCount },
 });
 
 const posts = (res?.data?.publication?.posts?.edges ?? []).map(

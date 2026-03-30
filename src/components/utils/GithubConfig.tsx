@@ -5,8 +5,10 @@
  * Update the username to match your GitHub profile.
  */
 
+import { GITHUB } from "../../config";
+
 export const githubConfig = {
-  username: 'gaurav-vala',
+  username: GITHUB.username,
   apiUrl: 'https://github-contributions-api.deno.dev',
 
   // Display settings

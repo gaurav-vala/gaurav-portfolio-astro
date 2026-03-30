@@ -53,7 +53,7 @@ export default function Github() {
         async function fetchData() {
             try {
                 setIsLoading(true);
-                const response = await fetch(`https://github-contributions-api.deno.dev/gaurav-vala.json`);
+                const response = await fetch(`https://github-contributions-api.deno.dev/${githubConfig.username}.json`);
 
                 const data = await response.json();
                 if (data?.contributions && Array.isArray(data.contributions)) {

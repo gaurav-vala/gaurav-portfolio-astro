@@ -1,6 +1,7 @@
 ---
 import pfp1 from "../assets/images/pfp1.webp";
 import IconTooltip from "@/components/utils/IconTooltip";
+import { PERSONAL, HERO, SOCIALS } from "../config";
 ---
 
 <section class="py-6 lg:py-10">
@@ -11,62 +12,39 @@ import IconTooltip from "@/components/utils/IconTooltip";
           <h1
             class="italic text-5xl tracking-tighter text-custom-red font-bold"
           >
-            Hey! welcome to my corner of the internet
+            {HERO.greeting}
           </h1>
         </div>
         <div
           class="w-26 aspect-auto lg:aspect-square overflow-hidden rounded-xl border border-neutral-700 lg:rounded-4xl lg:hidden block"
         >
-          <img src={pfp1.src} class="size-full object-cover" alt="" />
+          <img src={pfp1.src} class="size-full object-cover" alt={PERSONAL.name} />
         </div>
       </div>
       <p class="text-base lg:leading-loose text-neutral-100">
-        I am gaurav, I work on Full stack apps with focus on User Experience.
-        This site is the platform or medium for me to share things I do and
-        love. Here you will find my professional and personal interests, my
-        work, and hobbies. You can poke around and see what I am up to.
+        {PERSONAL.bio}
       </p>
       <div class="flex items-center gap-2">
-        <IconTooltip
-          client:load
-          icon="lineicons:linkedin"
-          tooltipContent="LinkedIn"
-          link="https://linkedin.com/in/gaurav-vala"
-        />
-        <IconTooltip
-          client:load
-          icon="lineicons:x"
-          tooltipContent="X [Twitter]"
-          link="https://x.com/hokoridev"
-        />
-        <IconTooltip
-          client:load
-          icon="lineicons:github"
-          tooltipContent="Github"
-          link="https://github.com/gaurav-vala"
-        />
-        <IconTooltip
-          client:load
-          icon="lineicons:envelope"
-          tooltipContent="Mail"
-          link="mailto:gauravvala492@gmail.com"
-        />
-        <IconTooltip
-          client:load
-          icon="basil:file-outline"
-          tooltipContent="Resume"
-          link="https://drive.google.com/file/d/1G0hR67633RQ-Yzn5YNkkkof5wFVq7Cq2/view?usp=sharing"
-        />
+        {SOCIALS.map((social) => (
+          <IconTooltip
+            client:load
+            icon={social.icon}
+            tooltipContent={social.tooltip}
+            link={social.link}
+          />
+        ))}
       </div>
     </div>
     <div
       class="w-80 aspect-square overflow-hidden rounded-3xl hidden lg:block relative"
     >
-      <span
-        class="text-[10px] font-mono not-italic font-normal tracking-tighter p-1 px-2.5 text-black rounded-full bg-green-500 border border-green-500 animate-pulse absolute top-2.5 right-2.5"
-        >open to work</span
-      >
-      <img src={pfp1.src} class="size-fulll object-cover" alt="" />
+      {HERO.openToWork && (
+        <span
+          class="text-[10px] font-mono not-italic font-normal tracking-tighter p-1 px-2.5 text-black rounded-full bg-green-500 border border-green-500 animate-pulse absolute top-2.5 right-2.5"
+          >open to work</span
+        >
+      )}
+      <img src={pfp1.src} class="size-fulll object-cover" alt={PERSONAL.name} />
     </div>
   </div>
 </section>

@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import { SITE, PERSONAL } from "../../config";
 
 interface Props {
   title?: string;
@@ -8,9 +9,9 @@ interface Props {
 }
 
 const {
-  title = "Gaurav | Frontend Developer",
-  description = "Frontend Developer and Web Designer specializing in React and Astro.",
-  image = "/og-image.png",
+  title = `${PERSONAL.name} | ${PERSONAL.role}`,
+  description = SITE.description,
+  image = SITE.ogImage,
 } = Astro.props;
 
 // Use Astro.site for canonical URL mostly, but fallback to Astro.url for dynamic previews if needed
