@@ -6,10 +6,9 @@ import react from "@astrojs/react";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://gauravvala.vercel.app/", // 👈 replace with your actual deployed URL
+  site: "https://gauravvala.vercel.app/",
   vite: {
     plugins: [tailwindcss()],
   },
-
   integrations: [react()],
 });
