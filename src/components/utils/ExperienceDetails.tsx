@@ -25,7 +25,7 @@ const ExperienceDetails = () => {
                             <AccordionTrigger className="p-4! items-center">
                                 <div>
                                     <h3 className="font-inter! font-normal text-base lg:text-lg">{experience.companyName}</h3>
-                                    <p className="font-mono font-extralight text-xs lg:text-sm uppercase text-neutral-500">Web Designer/Developer</p>
+                                    <p className="font-mono font-extralight text-xs lg:text-sm uppercase text-neutral-500">{experience.companyDesignation}</p>
                                 </div>
                                 <div className="text-right">
                                     <h3 className="font-inter! font-extralight text-[10px] lg:text-sm uppercase text-neutral-400">{experience.comapanyTimeline}</h3>

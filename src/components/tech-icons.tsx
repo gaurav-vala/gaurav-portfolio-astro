@@ -99,8 +99,13 @@ export const TECH_ICONS: Record<string, React.ComponentType<{ className?: string
     "SCSS": CSS,
     "Redux/Redux Toolkit": Redux,
     "Tanstack Ecosystem": Tanstack,
+    "Tanstack Router": Tanstack,
+    "TanStack Router": Tanstack,
+    "Tanstack": Tanstack,
+    "TanStack": Tanstack,
     "Markdown": Markdown,
     "HubSpot": HubSpot,
     "Razorpay": Razorpay,
     "Resend Mail": Resend,
+    "Resend": Resend,
 };

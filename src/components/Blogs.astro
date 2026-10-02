@@ -1,40 +1,23 @@
 ---
 import { BlogsList } from "./utils/BlogsList";
-import { query } from "@/lib/hashnode";
-import { HASHNODE } from "@/config";
+import { getBlogPosts } from "@/lib/blogs";
 
-const res = await query({
-  query: `
-    query($host: String!, $count: Int!) {
-      publication(host: $host) {
-        posts(first: $count) {
-          edges {
-            node {
-              coverImage { url }
-              id
-              publishedAt
-              slug
-              title
-            }
-          }
-        }
-      }
-    }
-  `,
-  variables: { host: HASHNODE.host, count: 10 },
-});
-
-const posts = (res?.data?.publication?.posts?.edges ?? []).map(
-  (edge: { node: any }) => edge.node
-);
+const posts = await getBlogPosts(10);
 ---
 
 <section class="py-6 lg:py-10 pt-0!">
-  <h2 class="text-custom-red text-4xl italic tracking-tighter font-bold">
-    blogs i wrote
-  </h2>
+  <div class="flex items-center justify-between">
+    <h2 class="text-custom-red text-4xl italic tracking-tighter font-bold">
+      blogs i wrote
+    </h2>
+    <a
+      href="/blogs"
+      class="text-xs text-neutral-400 hover:text-white transition-colors font-mono"
+    >
+      View all →
+    </a>
+  </div>
   <div class="pt-6">
     <BlogsList posts={posts} />
   </div>
 </section>
-

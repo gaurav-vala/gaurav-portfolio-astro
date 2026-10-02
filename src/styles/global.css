@@ -16,6 +16,58 @@
   --color-custom-red: #dd3a40;
 }
 
+/* Hide horizontal scrollbar inside ActivityCalendar while allowing touch scroll */
+.react-activity-calendar__scroll-container {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.react-activity-calendar__scroll-container::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Custom sleek scrollbar for popups and floating elements */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+
+/* Hide DEV.to unstyled zoom / fullscreen pointer artifacts */
+.highlight__panel,
+.highlight__panel-action,
+.highlight-action,
+.crayons-icon,
+.js-fullscreen-code-action,
+svg[class*="highlight-action"],
+svg[class*="fullscreen"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
 * {
   letter-spacing: -0.6px;
 }
@@ -32,6 +84,7 @@ h4,
 h5,
 h6 {
   @apply font-instrument;
+  scroll-margin-top: 5rem;
 }
 
 .container {

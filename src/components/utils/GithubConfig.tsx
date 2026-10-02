@@ -9,7 +9,7 @@ import { GITHUB } from "../../config";
 
 export const githubConfig = {
   username: GITHUB.username,
-  apiUrl: 'https://github-contributions-api.deno.dev',
+  apiUrl: 'https://github-contributions-api.jogruber.de/v4',
 
   // Display settings
   title: 'gitHub activity',

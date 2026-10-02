@@ -52,6 +52,10 @@ export const HASHNODE = {
   postCount: 50, // Max posts to fetch
 };
 
+export const DEVTO = {
+  username: "gaurav444", // Your DEV.to username
+};
+
 export const GITHUB = {
   username: "gaurav-vala",
 };

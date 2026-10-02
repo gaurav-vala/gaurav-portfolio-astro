@@ -1,97 +1,66 @@
 ---
-import { query } from "@/lib/hashnode";
-import BlogContent from "@/components/BlogContent";
+import { getBlogPosts, getBlogPost, type SinglePost } from "@/lib/blogs";
+import { extractBlogSections } from "@/lib/sanitize-blog";
 import Layout from "@/layouts/Layout.astro";
-import { HASHNODE, PERSONAL } from "@/config";
+import { PERSONAL } from "@/config";
+import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 export async function getStaticPaths() {
-  // Fetch all posts from Hashnode
-  const res = await query({
-    query: `
-      query($host: String!, $count: Int!) {
-        publication(host: $host) {
-          posts(first: $count) {
-            edges {
-              node {
-                slug
-                title
-              }
-            }
-          }
-        }
-      }
-    `,
-    variables: {
-      host: HASHNODE.host,
-      count: HASHNODE.postCount,
-    },
-  });
+  const posts = await getBlogPosts(100);
 
-  const posts = res?.data?.publication?.posts?.edges || [];
-
-  return posts.map((edge: { node: { slug: string; title: string } }) => ({
-    params: { postid: edge.node.slug },
-    props: { slug: edge.node.slug },
-  }));
+  const paths = [];
+  for (const p of posts) {
+    const post = await getBlogPost(p.slug);
+    if (post) {
+      paths.push({
+        params: { postid: p.slug },
+        props: { post },
+      });
+    }
+  }
+  return paths;
 }
 
 interface Props {
-  slug: string;
+  post?: SinglePost;
 }
 
-const { slug } = Astro.props as Props;
-
-// Fetch single post content
-const res = await query({
-  query: `
-    query($host: String!, $slug: String!) {
-      publication(host: $host) {
-        post(slug: $slug) {
-          id
-          title
-          subtitle
-          publishedAt
-          coverImage {
-            url
-          }
-          author {
-            name
-            profilePicture
-          }
-          content {
-            html
-          }
-        }
-      }
-    }
-  `,
-  variables: {
-    host: HASHNODE.host,
-    slug: slug,
-  },
-});
-
-const post = res?.data?.publication?.post;
+const { postid } = Astro.params;
+const post = Astro.props.post || (postid ? await getBlogPost(postid) : null);
 
 if (!post) {
   return Astro.redirect("/blogs");
 }
+
+const { cleanedHtml, sections } = post.content?.html
+  ? extractBlogSections(post.content.html)
+  : { cleanedHtml: "", sections: [] };
 ---
 
-<Layout title={`${post.title} | ${PERSONAL.name}'s Blog`} description={post.subtitle || "Read my latest blog post here."} image={post.coverImage?.url || "/og-image.webp"}>
-  <article class="py-10" transition:name={`post-${post.id}`}>
+<Layout
+  title={`${post.title} | ${PERSONAL.name}'s Blog`}
+  description={post.subtitle || "Read my latest blog post here."}
+  image={post.coverImage?.url || "/og-image.webp"}
+>
+  <article
+    id="post-overview"
+    class="py-10 max-w-full overflow-hidden"
+    transition:name={`post-${post.id}`}
+  >
     {
       post.coverImage?.url && (
         <img
           src={post.coverImage.url}
           alt={post.title}
-          class="w-full rounded-xl mb-6 max-h-96 object-cover"
+          class="w-full rounded-xl mb-8 max-h-96 object-cover shadow-xl border border-white/5"
         />
       )
     }
 
     <header class="mb-8">
-      <h1 class="text-4xl lg:text-5xl font-bold tracking-tight mb-4">
+      <h1
+        class="text-4xl lg:text-5xl font-bold tracking-tight mb-4 font-instrument text-custom-red"
+      >
         {post.title}
       </h1>
 
@@ -107,7 +76,7 @@ if (!post) {
             <img
               src={post.author.profilePicture}
               alt={post.author.name}
-              class="w-10 h-10 rounded-full"
+              class="w-10 h-10 rounded-full object-cover border border-white/10"
             />
           )
         }
@@ -128,9 +97,67 @@ if (!post) {
     </header>
 
     {
-      post.content?.html && (
-        <BlogContent content={post.content.html} client:load />
+      cleanedHtml && (
+        <div
+          class="prose prose-invert lg:prose-lg prose-headings:font-normal! prose-headings:text-custom-red prose-headings:italic max-w-none wrap-break-word overflow-hidden"
+          set:html={cleanedHtml}
+        />
       )
     }
   </article>
+  <ScrollProgress client:load sections={sections} />
 </Layout>
+
+<script>
+  import hljs from "highlight.js";
+
+  const copyIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+  const checkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  function setupCodeBlocks() {
+    document.querySelectorAll("pre code").forEach((block) => {
+      const pre = block.parentElement;
+      if (!pre || pre.dataset.highlighted) return;
+
+      try {
+        hljs.highlightElement(block as HTMLElement);
+      } catch {}
+      pre.dataset.highlighted = "true";
+
+      const langClass = Array.from(block.classList).find((c) =>
+        c.startsWith("language-"),
+      );
+      const lang = langClass?.replace("language-", "") ?? "";
+      if (lang && lang !== "plaintext") {
+        pre.setAttribute("data-lang", lang);
+      }
+
+      if (!pre.querySelector(".hljs-copy-btn")) {
+        const btn = document.createElement("button");
+        btn.className = "hljs-copy-btn";
+        btn.setAttribute("aria-label", "Copy code");
+        btn.innerHTML = copyIcon + "<span>Copy</span>";
+
+        btn.addEventListener("click", async () => {
+          const text = block.textContent ?? "";
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.innerHTML = checkIcon + "<span>Copied!</span>";
+            btn.classList.add("copied");
+            setTimeout(() => {
+              btn.innerHTML = copyIcon + "<span>Copy</span>";
+              btn.classList.remove("copied");
+            }, 2000);
+          } catch {
+            btn.textContent = "Error";
+          }
+        });
+
+        pre.appendChild(btn);
+      }
+    });
+  }
+
+  setupCodeBlocks();
+  document.addEventListener("astro:page-load", setupCodeBlocks);
+</script>

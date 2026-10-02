@@ -1,15 +1,9 @@
-export interface Post {
-    coverImage: {
-        url: string;
-    };
-    id: string;
-    publishedAt: string;
-    slug: string;
-    title: string;
-}
+import type { BlogPost } from "@/lib/blogs";
+
+export type Post = BlogPost;
 
 interface BlogsListProps {
-    posts: Post[];
+    posts: BlogPost[];
 }
 
 export const BlogsList = ({ posts }: BlogsListProps) => {

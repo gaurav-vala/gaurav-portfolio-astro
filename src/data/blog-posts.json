@@ -1,0 +1,509 @@
+[
+  {
+    "id": "3428857",
+    "title": "My SQL Notes",
+    "slug": "my-sql-notes-835",
+    "description": "These are my notes from the SQL Module of Udemy course of Hitesh Choudhary. The Notes are very RAW...",
+    "publishedAt": "2026-03-30T06:15:48Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F70aobypiwhepy0pb359j.jpg"
+    },
+    "readingTime": 5,
+    "tags": [
+      "mysql",
+      "postgres",
+      "database",
+      "basic"
+    ],
+    "url": "https://dev.to/gaurav444/my-sql-notes-835"
+  },
+  {
+    "id": "2527301",
+    "title": "My Redux Toolkit Notes",
+    "slug": "my-redux-toolkit-notes-53g1",
+    "description": "Create store.js file in the src folder, which will have all the data you can create slices which are...",
+    "publishedAt": "2025-05-26T05:31:20Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxcoxtpjmg0riyx59qmoc.jpg"
+    },
+    "readingTime": 2,
+    "tags": [
+      "redux",
+      "reduxtoolkit",
+      "webdev",
+      "react"
+    ],
+    "url": "https://dev.to/gaurav444/my-redux-toolkit-notes-53g1"
+  },
+  {
+    "id": "2108632",
+    "title": "Learning GO : 09 - Packages",
+    "slug": "learning-go-09-packages-aji",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-11-18T02:46:00Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fg701a5w8v95dnzk8rpyi.png"
+    },
+    "readingTime": 3,
+    "tags": [
+      "go",
+      "learning",
+      "notes",
+      "notion"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-09-packages-aji"
+  },
+  {
+    "id": "2038604",
+    "title": "Learning GO : 08 - File Handling, Error Handling",
+    "slug": "learning-go-08-file-handling-error-handling-44k5",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-15T03:12:46Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F209zhuxstpwz14tdne1r.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "go",
+      "learning",
+      "notes",
+      "notion"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-08-file-handling-error-handling-44k5"
+  },
+  {
+    "id": "2038598",
+    "title": "Learning GO: 07 - Loops",
+    "slug": "learning-go-07-loops-4cd5",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-15T03:08:49Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9zsocbop5mqh27rrp7z7.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "go",
+      "notes",
+      "notion",
+      "learning"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-07-loops-4cd5"
+  },
+  {
+    "id": "2027376",
+    "title": "Learning GO: 06 - Function return values, if condition",
+    "slug": "learning-go-06-6p",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T06:21:23Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F5h1elqwn8wfwkgmj3zm7.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "go",
+      "learning",
+      "notes",
+      "notion"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-06-6p"
+  },
+  {
+    "id": "2027370",
+    "title": "Learning GO: 05 - Function Declaration",
+    "slug": "learning-go-05-2p9k",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T06:17:54Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F21lc56ngbwheqbxylrsn.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "learning",
+      "go",
+      "notes",
+      "notion"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-05-2p9k"
+  },
+  {
+    "id": "2027359",
+    "title": "Learning GO: 04 - Printing Strings",
+    "slug": "learning-go-04-1fhk",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T06:09:52Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fhzklomoexenrlv1tqefa.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "go",
+      "notes",
+      "learning"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-04-1fhk"
+  },
+  {
+    "id": "2027352",
+    "title": "Learning GO: 03 - User Input, Variable Declaration without initialization",
+    "slug": "learning-go-03-l6p",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T06:02:21Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ffbbploxoj48emhq19v7v.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "go",
+      "learning",
+      "notes"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-03-l6p"
+  },
+  {
+    "id": "2027351",
+    "title": "Learning GO: 02 - Variable Declaration",
+    "slug": "learning-go-02-28h7",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T06:00:42Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Ffbbploxoj48emhq19v7v.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "go",
+      "learning",
+      "notes"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-02-28h7"
+  },
+  {
+    "id": "2027345",
+    "title": "Learning GO : 01 - Type Declaration",
+    "slug": "learning-go-01-2h6i",
+    "description": "Hey! I am Currently learning Go Lang, and I am taking some basic Notes on my Notion and though I'd...",
+    "publishedAt": "2024-10-06T05:41:22Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbha2nkm47c5ewdsj24ck.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "go",
+      "learning",
+      "notes"
+    ],
+    "url": "https://dev.to/gaurav444/learning-go-01-2h6i"
+  },
+  {
+    "id": "2024666",
+    "title": "Curiosity in Tech",
+    "slug": "curiosity-in-tech-23bl",
+    "description": "A bit of a background check here, I've been interested in computers like so many others, but one time...",
+    "publishedAt": "2024-10-03T18:02:12Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F73v0g86eic3j98f3n6ni.png"
+    },
+    "readingTime": 3,
+    "tags": [
+      "webdev",
+      "beginners",
+      "programming",
+      "softwaredevelopment"
+    ],
+    "url": "https://dev.to/gaurav444/curiosity-in-tech-23bl"
+  },
+  {
+    "id": "1770731",
+    "title": "CSS Only Masonry Grid",
+    "slug": "css-only-masonry-grid-2k73",
+    "description": "Hey! So I have been creating the portfolio site for my brother who is a Graphic Designer and i wanted...",
+    "publishedAt": "2024-02-24T05:34:00Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fj48370es7tb0edpihtf3.png"
+    },
+    "readingTime": 3,
+    "tags": [
+      "css",
+      "tailwindcss",
+      "tutorial",
+      "frontend"
+    ],
+    "url": "https://dev.to/gaurav444/css-only-masonry-grid-2k73"
+  },
+  {
+    "id": "1109302",
+    "title": "Variables in CSS / Custom Properties",
+    "slug": "variables-in-css-custom-properties-3h32",
+    "description": "🌟Intro   CSS variables are a new addition that works the same as variables in any language...",
+    "publishedAt": "2022-12-03T08:05:33Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F625akgk6dr8ae1hnogxz.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "css",
+      "webdev",
+      "tutorial",
+      "programming"
+    ],
+    "url": "https://dev.to/gaurav444/variables-in-css-custom-properties-3h32"
+  },
+  {
+    "id": "1274285",
+    "title": "Basic Intro to Bulma CSS",
+    "slug": "basic-intro-to-bulma-css-1hkf",
+    "description": "Bulma CSS is one of those Frameworks that is in every list of “Top CSS frameworks to learn” and it...",
+    "publishedAt": "2022-11-27T06:46:47Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fx15pfhut3fph6llunqpp.png"
+    },
+    "readingTime": 3,
+    "tags": [
+      "gratitude"
+    ],
+    "url": "https://dev.to/gaurav444/basic-intro-to-bulma-css-1hkf"
+  },
+  {
+    "id": "1202616",
+    "title": "Resume tips I learned from the internet",
+    "slug": "resume-tips-i-learned-from-the-internet-p2",
+    "description": "Intro   I have been digging the internet for my resume creation, as a fresher, it can be...",
+    "publishedAt": "2022-09-25T13:53:41Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F9fgu6ydwp9ug9gfyebuz.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "resumewriting",
+      "beginners",
+      "career"
+    ],
+    "url": "https://dev.to/gaurav444/resume-tips-i-learned-from-the-internet-p2"
+  },
+  {
+    "id": "1135480",
+    "title": "Device Sizes for CSS Media Queries",
+    "slug": "device-sizes-for-css-media-queries-8ni",
+    "description": "When dealing with Responsive Web Designs you will have to use @media queries to change the look of...",
+    "publishedAt": "2022-07-08T15:30:28Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fmvf33jv42v5ceux7hurj.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "webdev",
+      "css",
+      "tutorial",
+      "beginners"
+    ],
+    "url": "https://dev.to/gaurav444/device-sizes-for-css-media-queries-8ni"
+  },
+  {
+    "id": "1109464",
+    "title": "Podcasts you should listen to as a Developer",
+    "slug": "podcasts-you-should-listen-to-as-a-developer-1ddi",
+    "description": "Intro   Podcasts can be one of those contents that you can consume on the go and they can be...",
+    "publishedAt": "2022-06-09T15:23:20Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fco20ubielrdr9wuhmr8p.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "podcast",
+      "programming",
+      "productivity",
+      "computerscience"
+    ],
+    "url": "https://dev.to/gaurav444/podcasts-you-should-listen-to-as-a-developer-1ddi"
+  },
+  {
+    "id": "1018471",
+    "title": "Where to put the js script tag",
+    "slug": "where-to-put-the-js-script-tag-1og1",
+    "description": "Intro   While using External JavaScript file there are 2 ways by which you can attach the...",
+    "publishedAt": "2022-03-10T13:24:59Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fazpf6ygkdv7xj9slp2u7.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "javascript",
+      "html",
+      "webdev",
+      "tutorial"
+    ],
+    "url": "https://dev.to/gaurav444/where-to-put-the-js-script-tag-1og1"
+  },
+  {
+    "id": "969457",
+    "title": "Improving UI as a developer",
+    "slug": "improving-ui-as-a-developer-3kah",
+    "description": "While starting out in web development, one of the issue faced by new learners is that the projects...",
+    "publishedAt": "2022-01-27T11:57:12Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fdlcoskzmlj6n7icfnmd4.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "webdev",
+      "beginners",
+      "tutorial",
+      "codenewbie"
+    ],
+    "url": "https://dev.to/gaurav444/improving-ui-as-a-developer-3kah"
+  },
+  {
+    "id": "966948",
+    "title": "How to use Local Fonts in CSS",
+    "slug": "how-to-use-local-fonts-in-css-fbg",
+    "description": "There are many great fonts that you might want to use into your website but that font might not be a...",
+    "publishedAt": "2022-01-25T10:10:48Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8yja2hqdemcw539tob7f.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "css",
+      "tutorial",
+      "beginners",
+      "webdev"
+    ],
+    "url": "https://dev.to/gaurav444/how-to-use-local-fonts-in-css-fbg"
+  },
+  {
+    "id": "962598",
+    "title": "Get started with Git and GitHub",
+    "slug": "get-started-with-git-and-github-27ge",
+    "description": "These are the most basic and common steps or commands you can follow to put your code on Git and...",
+    "publishedAt": "2022-01-21T09:05:15Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F6995rr3v7moewlriniay.png"
+    },
+    "readingTime": 3,
+    "tags": [
+      "github",
+      "git",
+      "beginners",
+      "tutorial"
+    ],
+    "url": "https://dev.to/gaurav444/get-started-with-git-and-github-27ge"
+  },
+  {
+    "id": "958906",
+    "title": "How I Practiced CSS Flexbox",
+    "slug": "how-i-practiced-css-flexbox-iin",
+    "description": "I used dribble.com and Pinterest.  I searched for one page Website UIs and turned them into HTML and...",
+    "publishedAt": "2022-01-18T06:02:34Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fwckwk42r8erxkjb1sdvt.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "webdev",
+      "beginners",
+      "css",
+      "tutorial"
+    ],
+    "url": "https://dev.to/gaurav444/how-i-practiced-css-flexbox-iin"
+  },
+  {
+    "id": "881108",
+    "title": "Markdown Cheatsheet",
+    "slug": "markdown-cheatsheet-141b",
+    "description": "Headings            #Heading1            ##Heading2            ###Heading3           ...",
+    "publishedAt": "2021-11-05T07:09:48Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F49bya7srbaoqs24ny0fv.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "markdown",
+      "webdev",
+      "writing"
+    ],
+    "url": "https://dev.to/gaurav444/markdown-cheatsheet-141b"
+  },
+  {
+    "id": "874039",
+    "title": "Common HTTP status codes you'll see on Web",
+    "slug": "common-http-status-codes-youll-see-on-web-5a01",
+    "description": "Http status codes are a thing that we see a lot, in memes, while using a websites or while developing...",
+    "publishedAt": "2021-10-24T04:34:29Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fxyun4lqvz27geuyp4cf8.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "server",
+      "webdev",
+      "web"
+    ],
+    "url": "https://dev.to/gaurav444/common-http-status-codes-youll-see-on-web-5a01"
+  },
+  {
+    "id": "841888",
+    "title": "Vs Code Stater Kit",
+    "slug": "vs-code-stater-kit-4o4m",
+    "description": "Vs Code is one the tools while in software development you'll use a lot, and it has a big library of...",
+    "publishedAt": "2021-09-30T05:11:28Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fs8kiduxw938jlu2w6opm.png"
+    },
+    "readingTime": 1,
+    "tags": [
+      "vscode",
+      "webdev",
+      "codenewbie"
+    ],
+    "url": "https://dev.to/gaurav444/vs-code-stater-kit-4o4m"
+  },
+  {
+    "id": "825983",
+    "title": "What is Open Source?",
+    "slug": "what-is-open-source-f52",
+    "description": "Over time you might have heard the word Open Source a lot. And many people might not know the...",
+    "publishedAt": "2021-09-21T05:16:09Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fyi6zsex537zx72zx4vge.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "opensource",
+      "developers",
+      "beginners"
+    ],
+    "url": "https://dev.to/gaurav444/what-is-open-source-f52"
+  },
+  {
+    "id": "746064",
+    "title": "06 Basic Commands Everyone should know",
+    "slug": "06-basic-commands-everyone-should-know-4058",
+    "description": "As a Web Developer you'll be dealing with different command line interfaces(CLIs) and while using...",
+    "publishedAt": "2021-07-02T12:05:13Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fr772xacrv53yvnfmu5kh.png"
+    },
+    "readingTime": 2,
+    "tags": [
+      "commands",
+      "codenewbie",
+      "programming",
+      "tutorial"
+    ],
+    "url": "https://dev.to/gaurav444/06-basic-commands-everyone-should-know-4058"
+  },
+  {
+    "id": "724339",
+    "title": "What does a Computer Engineer do?",
+    "slug": "what-does-a-computer-engineer-do-2kd1",
+    "description": "There are so many misconceptions about what a Computer Engineer does in his/her day to day job       ...",
+    "publishedAt": "2021-06-15T16:48:38Z",
+    "coverImage": {
+      "url": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fbxik3sdtzj9ar4ifscy9.jpg"
+    },
+    "readingTime": 1,
+    "tags": [
+      "webdev"
+    ],
+    "url": "https://dev.to/gaurav444/what-does-a-computer-engineer-do-2kd1"
+  }
+]
