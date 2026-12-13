@@ -6,17 +6,22 @@ import Layout from "@/layouts/Layout.astro";
 const posts = await getBlogPosts(50);
 ---
 
-<Layout title="Blogs | Gaurav Vala" description="Articles and notes by Gaurav Vala.">
+<Layout
+  title="Blogs | Gaurav Vala"
+  description="Articles and notes by Gaurav Vala."
+>
   <section class="py-8 lg:py-10">
-    <h1 class="text-4xl italic font-black text-custom-red">My Blogs</h1>
-    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">
+      My Blogs
+    </h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
       I write blogs time to time, just for my own reference which helps when I
-      want to look for something. I write and post them on <span
-        class="text-custom-red">DEV.to</span
-      > and <span class="text-custom-red">Hashnode</span>.
+      want to look for something. I write and post them on{" "}
+      <span class="text-custom-red">DEV.to</span> and{" "}
+      <span class="text-custom-red">Hashnode</span>.
     </p>
   </section>
   <section>
-    <BlogsList posts={posts} />
+    <BlogsList client:load posts={posts} />
   </section>
 </Layout>

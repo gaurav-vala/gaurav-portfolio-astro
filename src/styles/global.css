@@ -1,19 +1,39 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@import "inter-ui/inter.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+/* @import "@fontsource-variable/inter"; */
+
+@import "inter-ui/inter.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-instrument: "Instrument Serif", serif;
   --font-mono: "JetBrains Mono", monospace;
-  --font-inter: "Inter", "system-ui";
+  --font-inter: "Inter Variable", "Inter", system-ui, sans-serif;
   --color-custom-red: #dd3a40;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.calendar-block {
+  cursor: pointer;
+  transition:
+    filter 150ms var(--ease-out),
+    stroke 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendar-block:hover {
+    filter: brightness(0.92);
+    stroke: rgba(0, 0, 0, 0.2);
+  }
+  .dark .calendar-block:hover {
+    filter: brightness(1.25);
+    stroke: rgba(255, 255, 255, 0.3);
+  }
 }
 
 /* Hide horizontal scrollbar inside ActivityCalendar while allowing touch scroll */
@@ -30,6 +50,9 @@
 /* Custom sleek scrollbar for popups and floating elements */
 .custom-scrollbar {
   scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+.dark .custom-scrollbar {
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 .custom-scrollbar::-webkit-scrollbar {
@@ -40,10 +63,16 @@
   background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.18);
   border-radius: 9999px;
 }
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.32);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.38);
 }
 .custom-scrollbar::-webkit-scrollbar-button {
@@ -51,7 +80,6 @@
   width: 0 !important;
   height: 0 !important;
 }
-
 
 /* Hide DEV.to unstyled zoom / fullscreen pointer artifacts */
 .highlight__panel,
@@ -68,23 +96,22 @@ svg[class*="fullscreen"] {
   height: 0 !important;
 }
 
-* {
-  letter-spacing: -0.6px;
-}
-
 html {
-  font-family: "Inter", "system-ui";
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+  font-feature-settings:
+    "cv02", "cv03", "cv04", "cv06", "cv10", "cv11", "cv12", "cv13", "ss03";
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-instrument;
-  scroll-margin-top: 5rem;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-inter;
+    scroll-margin-top: 5rem;
+  }
 }
 
 .container {
@@ -209,6 +236,7 @@ h6 {
   }
   body {
     @apply bg-background text-foreground;
+    letter-spacing: -0.015em;
   }
   html {
     @apply font-sans;
@@ -227,14 +255,22 @@ body {
     background-image: url("/noise.51a05f55.png");
     top: 0;
     left: 0;
-    opacity: 0.45;
+    opacity: 0.3;
+    filter: invert(1);
+    mix-blend-mode: multiply;
     z-index: 1;
     pointer-events: none;
   }
 }
 
+.dark body::before {
+  opacity: 0.45;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
 /* ============================================================
-   HIGHLIGHT.JS — CATPPUCCIN MOCHA THEME
+   HIGHLIGHT.JS — FOREST NIGHT - GRAPHITE THEME
    ============================================================ */
 
 pre:has(code.hljs) {
@@ -243,40 +279,55 @@ pre:has(code.hljs) {
   padding: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #1e1e2e;
-  border: 1px solid rgba(205, 214, 244, 0.08);
+  background: #16191b;
+  border: 1px solid #252a2d;
   box-shadow:
     0 4px 24px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+pre[data-lang]:has(code.hljs) {
+  background: linear-gradient(
+    to bottom,
+    #111416 0,
+    #111416 36px,
+    #252a2d 36px,
+    #252a2d 37px,
+    #16191b 37px
+  );
 }
 
 .prose :not(pre) > code {
   white-space: normal !important;
 }
 
-/* Language badge header bar */
-pre:has(code.hljs)::before {
+/* VS Code-style active editor tab */
+pre[data-lang]:has(code.hljs)::before {
   content: attr(data-lang);
-  display: block;
-  padding: 0.45rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  height: 37px;
+  padding: 0 1.1rem;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #6c7086;
-  background: rgba(17, 17, 27, 0.9);
-  border-bottom: 1px solid rgba(205, 214, 244, 0.06);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  color: #d1d5d7;
+  background: #16191b;
+  border-right: 1px solid #252a2d;
+  border-top-right-radius: 10px;
 }
 
 code.hljs {
   display: block;
-  padding: 1.25rem 1.5rem !important;
+  padding: 1.15rem 1.4rem !important;
   font-family:
     "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
   font-size: 13.5px;
   line-height: 1.75;
-  color: #cdd6f4;
+  color: #d1d5d7;
   background: transparent;
   overflow-x: auto;
   white-space: pre;
@@ -286,9 +337,9 @@ code.hljs {
 :not(pre) > code:not(.hljs) {
   font-family: "JetBrains Mono", "Consolas", monospace;
   font-size: 0.84em;
-  background: rgba(137, 180, 250, 0.1);
-  color: #89b4fa;
-  border: 1px solid rgba(137, 180, 250, 0.2);
+  background: rgba(78, 205, 196, 0.1);
+  color: #53bdb7;
+  border: 1px solid rgba(78, 205, 196, 0.22);
   border-radius: 5px;
   padding: 0.15em 0.45em;
   white-space: nowrap;
@@ -297,114 +348,132 @@ code.hljs {
 /* Copy button */
 .hljs-copy-btn {
   position: absolute;
-  top: 0.3rem;
-  right: 0.65rem;
+  top: 6px;
+  right: 10px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 0.22rem 0.6rem;
+  padding: 0 8px;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: #45475a;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #81898d;
   background: transparent;
-  border: 1px solid rgba(69, 71, 90, 0.4);
+  border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background 0.15s ease;
+    color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
   z-index: 10;
 }
 
+.hljs-copy-btn:active {
+  transform: scale(0.97);
+}
+
 .hljs-copy-btn:hover {
-  color: #cdd6f4;
-  border-color: rgba(205, 214, 244, 0.3);
-  background: rgba(205, 214, 244, 0.05);
+  color: #d1d5d7;
+  border-color: #252a2d;
+  background: #202528;
 }
 
 .hljs-copy-btn.copied {
-  color: #a6e3a1;
-  border-color: rgba(166, 227, 161, 0.35);
-  background: rgba(166, 227, 161, 0.07);
+  color: #8fbc8f;
+  border-color: rgba(143, 188, 143, 0.4);
+  background: rgba(143, 188, 143, 0.1);
 }
 
-/* ── highlight.js Token Colors (Catppuccin Mocha) ── */
+/* ── highlight.js Token Colors (Forest Night - Graphite) ── */
 .hljs-comment,
 .hljs-quote {
-  color: #585b70;
+  color: #4a5568;
+  font-style: italic;
+}
+
+.hljs-doctag {
+  color: #6b7280;
   font-style: italic;
 }
 
 .hljs-variable,
 .hljs-template-variable,
-.hljs-attribute,
-.hljs-tag,
-.hljs-name,
-.hljs-regexp,
-.hljs-link,
-.hljs-selector-id,
-.hljs-selector-class {
-  color: #f38ba8; /* red */
+.hljs-params,
+.hljs-operator {
+  color: #c9d1d9;
 }
 
 .hljs-number,
+.hljs-literal,
+.hljs-boolean {
+  color: #8fbc8f;
+}
+
+.hljs-type,
 .hljs-meta,
 .hljs-built_in,
 .hljs-builtin-name,
-.hljs-literal,
-.hljs-type,
-.hljs-params {
-  color: #fab387; /* peach */
+.hljs-regexp,
+.hljs-selector-id,
+.hljs-selector-class {
+  color: #c78a7a;
 }
 
 .hljs-string,
 .hljs-symbol,
-.hljs-bullet {
-  color: #a6e3a1; /* green */
+.hljs-bullet,
+.hljs-attribute {
+  color: #4ecdc4;
 }
 
 .hljs-title,
-.hljs-section {
-  color: #89b4fa; /* blue */
+.hljs-title.function_ {
+  color: #9b59b6;
   font-weight: 600;
 }
 
+.hljs-section {
+  color: #f39c12;
+  font-weight: 700;
+}
+
 .hljs-keyword,
-.hljs-selector-tag {
-  color: #cba6f7; /* mauve */
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name {
+  color: #f39c12;
 }
 
 .hljs-deletion {
-  color: #f38ba8;
+  color: #c78a7a;
 }
 
 .hljs-addition {
-  color: #a6e3a1;
+  color: #8fbc8f;
 }
 
 .hljs-emphasis {
+  color: #c9d1d9;
   font-style: italic;
 }
 
 .hljs-strong {
+  color: #c9d1d9;
   font-weight: 700;
 }
 
-.hljs-attr {
-  color: #89b4fa; /* blue */
-}
-
-.hljs-property {
-  color: #cdd6f4;
+.hljs-attr,
+.hljs-property,
+.hljs-link,
+.hljs-subst {
+  color: #66d9ef;
 }
 
 .hljs-punctuation {
-  color: #cdd6f4;
-}
-
-.hljs-operator {
-  color: #89dceb; /* sky */
+  color: #8fa1b3;
 }

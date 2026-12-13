@@ -43,5 +43,21 @@ const ogImageURL = new URL(image, Astro.site || Astro.url);
   <meta property="twitter:description" content={description} />
   <meta property="twitter:image" content={ogImageURL.href} />
 
+  <script is:inline>
+    (() => {
+      const applyTheme = () => {
+        try {
+          const saved = localStorage.getItem("theme");
+          const isDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          document.documentElement.classList.add("dark");
+        }
+      };
+      applyTheme();
+      document.addEventListener("astro:after-swap", applyTheme);
+    })();
+  </script>
+
   <ClientRouter />
 </head>

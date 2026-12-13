@@ -6,8 +6,8 @@ import { skillsList } from "@/data/skills";
 
 <section class="py-8 lg:py-10">
   <div class="container">
-    <h2 class="text-custom-red text-4xl italic tracking-tighter font-bold">
-      tech i work with
+    <h2 class="text-custom-red text-2xl lg:text-3xl tracking-[-0.015em] font-normal">
+      Tech Stack
     </h2>
 
     <div class="pt-6 flex flex-wrap gap-1.5 lg:gap-3">
@@ -15,9 +15,9 @@ import { skillsList } from "@/data/skills";
         skillsList.map((skill) => {
           const TechIcon = TECH_ICONS[skill];
           return (
-            <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-700 px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm lg:text-base">
-              <span class="flex items-center justify-center size-4 text-white">
-                <TechIconComponent client:load icon={TechIcon} />
+            <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-300 dark:border-neutral-700 px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg text-neutral-800 dark:text-neutral-200 bg-white/70 dark:bg-transparent shadow-[inset_-2px_-2px_8px_#00000008] dark:shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm lg:text-base">
+              <span class="flex items-center justify-center size-4 text-neutral-900 dark:text-white">
+                <TechIconComponent icon={TechIcon} />
               </span>
               <span>{skill}</span>
             </p>

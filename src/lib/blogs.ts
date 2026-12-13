@@ -118,15 +118,11 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
     return fullMap[slug];
   }
 
-  // 2. Fuzzy match in local cache (handling typos like 53q1 vs 53g1)
+  // 2. Normalized match in local cache (ignoring punctuation/case differences)
   const normalizedTarget = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
   for (const [key, post] of Object.entries(fullMap)) {
     const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, "");
-    if (
-      normalizedKey === normalizedTarget ||
-      normalizedKey.slice(0, -2) === normalizedTarget.slice(0, -2) ||
-      key.startsWith(slug.slice(0, Math.min(slug.length, 12)))
-    ) {
+    if (normalizedKey === normalizedTarget) {
       return post;
     }
   }
@@ -150,7 +146,7 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
             },
             author: {
               name: article.user?.name || "Gaurav Vala",
-              profilePicture: article.user?.profile_image || "/pfp1.webp",
+              profilePicture: article.user?.profile_image || "/pfp.webp",
             },
             content: {
               html: article.body_html || `<p>${article.description}</p>`,

@@ -1,15 +1,16 @@
 ---
 import { TECH_ICONS } from "@/components/tech-icons";
 import TechIconComponent from "@/components/TechIconComponent";
+import { buttonVariants } from "@/components/ui/button";
 import { projectList } from "@/data/projects";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "@iconify/react";
 ---
 
-<Layout>
+<Layout title="Projects | Gaurav Vala" description="Selected web applications and experiments built by Gaurav Vala.">
   <section class="py-8 lg:py-10">
-    <h1 class="text-4xl italic font-black text-custom-red">My Projects</h1>
-    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">My Projects</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
       I am exploring new things and building stuff. Here are some of the
       projects I have worked on. Most of the time I am either curious or trying
       to solve some problem I have.
@@ -19,17 +20,17 @@ import { Icon } from "@iconify/react";
     <div class="pt-2 space-y-5">
       {
         projectList.map((project) => (
-          <div class="pb-5 bg-neutral-900/40 p-4 rounded-2xl">
-            <h3 class="text-3xl">{project.projectName}</h3>
+          <div class="pb-5 bg-neutral-100/80 dark:bg-neutral-900/40 border border-neutral-200/80 dark:border-0 p-4 rounded-2xl">
+            <h3 class="font-inter text-xl lg:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{project.projectName}</h3>
             {project.projectTech.length > 0 && (
               <>
                 <div class="pt-3 flex flex-wrap gap-1.5 lg:gap-3">
                   {project.projectTech.map((skill) => {
                     const TechIcon = TECH_ICONS[skill];
                     return (
-                      <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-700 py-1 px-2 rounded-lg text-neutral-200 shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm">
-                        <span class="flex items-center justify-center size-4 text-white">
-                          <TechIconComponent client:load icon={TechIcon} />
+                      <p class="font-mono tracking-[-1px]! border border-dashed border-neutral-300 dark:border-neutral-700 py-1 px-2 rounded-lg text-neutral-800 dark:text-neutral-200 bg-white/70 dark:bg-transparent shadow-[inset_-2px_-2px_8px_#00000008] dark:shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1.5 text-sm">
+                        <span class="flex items-center justify-center size-4 text-neutral-900 dark:text-white">
+                          <TechIconComponent icon={TechIcon} />
                         </span>
                         <span>{skill}</span>
                       </p>
@@ -38,17 +39,19 @@ import { Icon } from "@iconify/react";
                 </div>
               </>
             )}
-            <p class="pt-3 lg:text-base text-neutral-400">
+            <p class="pt-3 lg:text-base text-neutral-600 dark:text-neutral-400">
               {project.projectDescription}
             </p>
             <div class="flex items-center gap-2 pt-3">
               {project.projectLiveLink && (
                 <a
                   href={project.projectLiveLink}
-                  class="font-inter tracking-[-1px]! px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out bg-neutral-100 text-black hover:text-neutral-100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={buttonVariants()}
                 >
                   <Icon
-                    icon="lineicons:link-2-angular-right"
+                    icon="hugeicons:link-04"
                     width="18"
                     height="18"
                     client:load
@@ -60,10 +63,12 @@ import { Icon } from "@iconify/react";
               {project.projectGithubLink && (
                 <a
                   href={project.projectGithubLink}
-                  class="font-inter tracking-[-1px]! px-2 py-1.5 lg:py-1.5 lg:px-3 rounded-lg shadow-[inset_-2px_-2px_8px_#ffffff17] flex items-center gap-1 text-sm lg:text-base w-fit hover:bg-neutral-900 transition-all duration-500 ease-in-out bg-neutral-100 text-black hover:text-neutral-100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class={buttonVariants()}
                 >
                   <Icon
-                    icon="lineicons:github"
+                    icon="hugeicons:github"
                     width="18"
                     height="18"
                     client:load

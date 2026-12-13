@@ -12,8 +12,8 @@ export const githubConfig = {
   apiUrl: 'https://github-contributions-api.jogruber.de/v4',
 
   // Display settings
-  title: 'gitHub activity',
-  subtitle: 'coding journey over the past year',
+  title: 'GitHub Activity',
+  subtitle: 'coding journey over the past 8 months',
 
   // Chart settings
   blockSize: 11,
@@ -41,7 +41,7 @@ export const githubConfig = {
   weekdays: ['', 'M', '', 'W', '', 'F', ''],
 
   // Total count label template
-  totalCountLabel: '{{count}} contributions in the last year',
+  totalCountLabel: '{{count}} contributions in the last 8 months',
 
   // Theme configuration for dark and light modes
   theme: {

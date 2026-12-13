@@ -8,6 +8,24 @@ type ProjectListType = {
 };
 export const projectList: ProjectListType[] = [
     {
+        projectName: "Shiori",
+        projectDescription:
+            "Built a fast, minimal personal bookmark and link manager PWA running on Cloudflare Workers. Features full-text search powered by SQLite FTS5 on Cloudflare D1, edge auto-tagging with Workers AI, Markdown/Obsidian bulk import and export, Web Share Target integration, and metadata scraping via a Hono API.",
+        projectTech: [
+            "AstroJS",
+            "ReactJs",
+            "Tailwind CSS",
+            "Hono",
+            "Cloudflare Workers",
+            "Cloudflare D1",
+            "Workers AI",
+            "Drizzle ORM",
+        ],
+        projectLiveLink: "https://my.app-shiori.workers.dev/",
+        projectGithubLink: "",
+        projectFeatured: true,
+    },
+    {
         projectName: "Young India Publication - Main Site",
         projectDescription:
             "Developed the public-facing platform for the Publication, serving 3,000+ monthly visitors. Created a specialized book and chapter viewing system using Astro’s Content Collections and MDX for academic content. Integrated Cloudflare R2 for scalable asset storage and Razorpay to facilitate seamless payment processing. Leveraged React JS and ShadCN to build highly responsive UI components within the Astro framework.",
@@ -38,7 +56,7 @@ export const projectList: ProjectListType[] = [
         projectDescription:
             "The site is kind of a Blogging or NEWS Site, for an Anime Page. Goal was to be able to post from anywhere even without getting onto PC and also to learn a new tech stack.",
         projectTech: ["AstroJS", "Keystatic", "TailwindCSS"],
-        projectLiveLink: "https://www.hokoriotaku.space/",
+        projectLiveLink: "https://hokoriotaku.vercel.app/",
         projectGithubLink: "",
         projectFeatured: true,
     },
@@ -56,7 +74,7 @@ export const projectList: ProjectListType[] = [
         projectDescription:
             "This is a small app that uses blend modes to blend different images in different screen sizes",
         projectTech: ["ReactJs", "Tailwind CSS", "React Crop",],
-        projectLiveLink: "https://expensedaily.netlify.app/",
+        projectLiveLink: "https://fusionpix.netlify.app/",
         projectGithubLink: "https://github.com/gaurav-vala/FusionPix",
         projectFeatured: false,
     },

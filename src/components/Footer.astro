@@ -4,14 +4,14 @@ const year = new Date();
 ---
 
 <footer class="py-6 lg:py-10">
-  <p class="text-sm text-center text-neutral-500 pb-2">
-    I am constantly exploring different technologies and project, if you have
+  <p class="text-sm leading-relaxed text-center text-neutral-600 dark:text-neutral-400 max-w-xl mx-auto pb-3">
+    I am constantly exploring different technologies and projects, if you have
     any idea you want to work on you can <a
       href={`mailto:${PERSONAL.contactEmail}`}
-      class="text-custom-red">contact me</a
+      class="text-custom-red hover:underline underline-offset-4">contact me</a
     >, and we can explore how we can convert your idea into a product!
   </p>
-  <p class="text-center text-neutral-400">
-    © {year.getFullYear()} | {PERSONAL.name}
+  <p class="text-center text-xs font-mono text-neutral-500">
+    © {year.getFullYear()} · {PERSONAL.name}
   </p>
 </footer>

@@ -1,3 +1,5 @@
+import hljs from "highlight.js";
+
 export interface BlogSection {
   id: string;
   label: string;
@@ -27,6 +29,79 @@ export function cleanBlogHtml(html: string): string {
     );
 }
 
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&#x27;/g, "'");
+}
+
+/**
+ * Highlights <pre><code> blocks at build time with highlight.js
+ * so the full highlight.js bundle is not shipped to the browser.
+ */
+function highlightCodeBlocks(html: string): string {
+  return html.replace(
+    /<pre(\b[^>]*)>\s*<code(\b[^>]*)>([\s\S]*?)<\/code>\s*<\/pre>/gi,
+    (_full, preAttrs = "", codeAttrs = "", rawCode = "") => {
+      const codeLangMatch = codeAttrs.match(/\blanguage-([a-z0-9_+-]+)/i);
+      const preLangMatch = preAttrs.match(/\bclass=["'][^"']*\bhighlight\s+([a-z0-9_+-]+)/i);
+      const dataLangMatch = preAttrs.match(/\bdata-lang=["']([a-z0-9_+-]+)["']/i);
+      const requestedLang = (
+        codeLangMatch?.[1] ??
+        dataLangMatch?.[1] ??
+        preLangMatch?.[1] ??
+        ""
+      ).toLowerCase();
+
+      // Strip pre-rendered syntax <span> tags (e.g. from DEV.to Rouge/Pygments) before highlighting
+      const plainSource = rawCode.replace(/<\/?span\b[^>]*>/gi, "");
+      const decoded = decodeHtmlEntities(plainSource);
+
+      let highlighted = plainSource;
+      let detectedLang = requestedLang;
+
+      try {
+        if (requestedLang && hljs.getLanguage(requestedLang)) {
+          const res = hljs.highlight(decoded, { language: requestedLang });
+          highlighted = res.value;
+        } else if (requestedLang !== "plaintext") {
+          const res = hljs.highlightAuto(decoded);
+          highlighted = res.value;
+          if (!detectedLang && res.language) {
+            detectedLang = res.language;
+          }
+        }
+      } catch {
+        // Keep original code if highlighting fails
+      }
+
+      const dataLangAttr =
+        detectedLang && detectedLang !== "plaintext" && !/\bdata-lang=/i.test(preAttrs)
+          ? ` data-lang="${detectedLang}"`
+          : "";
+
+      const classMatch = codeAttrs.match(/\bclass=["']([^"']*)["']/i);
+      let nextCodeAttrs = codeAttrs;
+      if (classMatch) {
+        if (!/\bhljs\b/.test(classMatch[1])) {
+          nextCodeAttrs = codeAttrs.replace(
+            /\bclass=["']([^"']*)["']/i,
+            `class="${classMatch[1]} hljs"`,
+          );
+        }
+      } else {
+        nextCodeAttrs = `${codeAttrs} class="hljs"`;
+      }
+
+      return `<pre${preAttrs}${dataLangAttr}><code${nextCodeAttrs}>${highlighted}</code></pre>`;
+    },
+  );
+}
+
 /**
  * Extracts h2/h3 headings from blog HTML and ensures each heading has a unique id
  * for smooth in-page navigation and scroll tracking.
@@ -35,7 +110,7 @@ export function extractBlogSections(rawHtml: string): {
   cleanedHtml: string;
   sections: BlogSection[];
 } {
-  const cleaned = cleanBlogHtml(rawHtml);
+  const cleaned = highlightCodeBlocks(cleanBlogHtml(rawHtml));
   if (!cleaned) {
     return { cleanedHtml: "", sections: [] };
   }

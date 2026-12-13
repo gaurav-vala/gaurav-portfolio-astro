@@ -9,39 +9,39 @@ export const PERSONAL = {
   name: "gaurav",
   role: "Full Stack Developer",
   bio: "I am gaurav, I work on Full stack apps with focus on User Experience. This site is the platform or medium for me to share things I do and love. Here you will find my professional and personal interests, my work, and hobbies. You can poke around and see what I am up to.",
-  profilePic: "/pfp1.webp", // Place your profile picture in src/assets/
+  profilePic: "/pfp.webp", // Place your profile picture in src/assets/
   contactEmail: "gauravvala492@gmail.com",
 };
 
 export const HERO = {
-  greeting: "Hey! welcome to my corner of the internet",
+  greeting: "Building full-stack products with a focus on craft.",
   openToWork: true, // Set to false if you are not open to work
 };
 
 // Map your social links here
 export const SOCIALS = [
   {
-    icon: "lineicons:linkedin",
+    icon: "hugeicons:linkedin-01",
     tooltip: "LinkedIn",
     link: "https://linkedin.com/in/gaurav-vala",
   },
   {
-    icon: "lineicons:x",
+    icon: "hugeicons:new-twitter",
     tooltip: "X [Twitter]",
     link: "https://x.com/hokoridev",
   },
   {
-    icon: "lineicons:github",
+    icon: "hugeicons:github",
     tooltip: "Github",
     link: "https://github.com/gaurav-vala",
   },
   {
-    icon: "lineicons:envelope",
+    icon: "hugeicons:mail-01",
     tooltip: "Mail",
     link: `mailto:${PERSONAL.contactEmail}`,
   },
   {
-    icon: "basil:file-outline",
+    icon: "hugeicons:file-01",
     tooltip: "Resume",
     link: "https://drive.google.com/file/d/1G0hR67633RQ-Yzn5YNkkkof5wFVq7Cq2/view?usp=sharing",
   },

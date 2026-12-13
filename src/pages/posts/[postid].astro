@@ -7,18 +7,14 @@ import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 export async function getStaticPaths() {
   const posts = await getBlogPosts(100);
+  const resolved = await Promise.all(
+    posts.map(async (p) => {
+      const post = await getBlogPost(p.slug);
+      return post ? { params: { postid: p.slug }, props: { post } } : null;
+    }),
+  );
 
-  const paths = [];
-  for (const p of posts) {
-    const post = await getBlogPost(p.slug);
-    if (post) {
-      paths.push({
-        params: { postid: p.slug },
-        props: { post },
-      });
-    }
-  }
-  return paths;
+  return resolved.filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 }
 
 interface Props {
@@ -52,36 +48,36 @@ const { cleanedHtml, sections } = post.content?.html
         <img
           src={post.coverImage.url}
           alt={post.title}
-          class="w-full rounded-xl mb-8 max-h-96 object-cover shadow-xl border border-white/5"
+          class="w-full rounded-xl mb-8 max-h-96 object-cover shadow-xl border border-black/10 dark:border-white/5"
         />
       )
     }
 
     <header class="mb-8">
       <h1
-        class="text-4xl lg:text-5xl font-bold tracking-tight mb-4 font-instrument text-custom-red"
+        class="text-4xl lg:text-5xl font-bold tracking-[-1px]! mb-4 font-inter text-custom-red"
       >
         {post.title}
       </h1>
 
       {
         post.subtitle && (
-          <p class="text-lg text-neutral-400 mb-4">{post.subtitle}</p>
+          <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-4">{post.subtitle}</p>
         )
       }
 
-      <div class="flex items-center gap-4 text-sm text-neutral-400">
+      <div class="flex items-center gap-4 text-sm text-neutral-600 dark:text-neutral-400">
         {
           post.author?.profilePicture && (
             <img
               src={post.author.profilePicture}
               alt={post.author.name}
-              class="w-10 h-10 rounded-full object-cover border border-white/10"
+              class="w-10 h-10 rounded-full object-cover border border-black/10 dark:border-white/10"
             />
           )
         }
         <div>
-          <p class="font-semibold text-white">{post.author?.name}</p>
+          <p class="font-semibold text-neutral-900 dark:text-white">{post.author?.name}</p>
           <p>
             {
               new Date(post.publishedAt).toLocaleDateString("en-us", {
@@ -99,7 +95,7 @@ const { cleanedHtml, sections } = post.content?.html
     {
       cleanedHtml && (
         <div
-          class="prose prose-invert lg:prose-lg prose-headings:font-normal! prose-headings:text-custom-red prose-headings:italic max-w-none wrap-break-word overflow-hidden"
+          class="prose dark:prose-invert lg:prose-lg prose-headings:font-semibold! prose-headings:text-custom-red max-w-none wrap-break-word overflow-hidden"
           set:html={cleanedHtml}
         />
       )
@@ -109,52 +105,35 @@ const { cleanedHtml, sections } = post.content?.html
 </Layout>
 
 <script>
-  import hljs from "highlight.js";
-
   const copyIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
   const checkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
   function setupCodeBlocks() {
     document.querySelectorAll("pre code").forEach((block) => {
       const pre = block.parentElement;
-      if (!pre || pre.dataset.highlighted) return;
+      if (!pre || pre.querySelector(".hljs-copy-btn")) return;
 
-      try {
-        hljs.highlightElement(block as HTMLElement);
-      } catch {}
-      pre.dataset.highlighted = "true";
+      const btn = document.createElement("button");
+      btn.className = "hljs-copy-btn";
+      btn.setAttribute("aria-label", "Copy code");
+      btn.innerHTML = copyIcon + "<span>Copy</span>";
 
-      const langClass = Array.from(block.classList).find((c) =>
-        c.startsWith("language-"),
-      );
-      const lang = langClass?.replace("language-", "") ?? "";
-      if (lang && lang !== "plaintext") {
-        pre.setAttribute("data-lang", lang);
-      }
+      btn.addEventListener("click", async () => {
+        const text = block.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.innerHTML = checkIcon + "<span>Copied!</span>";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.innerHTML = copyIcon + "<span>Copy</span>";
+            btn.classList.remove("copied");
+          }, 2000);
+        } catch {
+          btn.textContent = "Error";
+        }
+      });
 
-      if (!pre.querySelector(".hljs-copy-btn")) {
-        const btn = document.createElement("button");
-        btn.className = "hljs-copy-btn";
-        btn.setAttribute("aria-label", "Copy code");
-        btn.innerHTML = copyIcon + "<span>Copy</span>";
-
-        btn.addEventListener("click", async () => {
-          const text = block.textContent ?? "";
-          try {
-            await navigator.clipboard.writeText(text);
-            btn.innerHTML = checkIcon + "<span>Copied!</span>";
-            btn.classList.add("copied");
-            setTimeout(() => {
-              btn.innerHTML = copyIcon + "<span>Copy</span>";
-              btn.classList.remove("copied");
-            }, 2000);
-          } catch {
-            btn.textContent = "Error";
-          }
-        });
-
-        pre.appendChild(btn);
-      }
+      pre.appendChild(btn);
     });
   }
 

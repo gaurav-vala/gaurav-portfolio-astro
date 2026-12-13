@@ -1,34 +1,57 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "@iconify/react";
+import hljs from "highlight.js";
+
+const settingsJson = `{
+  "workbench.colorTheme": "Forest Night - Graphite",
+  "workbench.iconTheme": "charmed-icons",
+  "editor.fontFamily": "\\"Maple Mono\\", \\"Google Sans Code\\", Consolas, monospace",
+  "editor.fontLigatures": true,
+  "editor.lineHeight": 1.8,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.linkedEditing": true,
+  "editor.wordWrap": "on",
+  "editor.stickyScroll.enabled": false,
+  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+  "workbench.activityBar.location": "top",
+  "workbench.editor.empty.hint": "hidden",
+  "breadcrumbs.enabled": false,
+  "terminal.integrated.defaultProfile.windows": "Git Bash",
+  "git.autofetch": true,
+  "javascript.updateImportsOnFileMove.enabled": "always"
+}`;
+
+const highlightedSettings = hljs.highlight(settingsJson, { language: "json" }).value;
 
 const sections = [
   {
     title: "Editor + Browser",
-    icon: "lucide:laptop",
+    icon: "hugeicons:laptop",
     items: [
       {
         name: "VS Code",
-        desc: "My primary code editor. GitHub Dark theme keeps it easy on the eyes during long sessions.",
+        desc: "My primary code editor. Forest Night - Graphite keeps it calm and easy on the eyes during long sessions.",
         icon: "simple-icons:visualstudiocode",
         tag: "Editor",
       },
       {
-        name: "Fira Code",
-        desc: "Font with ligature support. Makes operators and arrows look crisp and readable.",
-        icon: "lucide:code-xml",
+        name: "Maple Mono",
+        desc: "Font with ligature support and clean italics. Makes operators and code super readable.",
+        icon: "hugeicons:code",
         tag: "Font",
       },
       {
-        name: "Helium Icon Theme",
+        name: "Charmed Icons",
         desc: "Icon theme for VS Code. Clean, minimal file icons that don't distract.",
-        icon: "lucide:image",
+        icon: "hugeicons:image-01",
         tag: "Theme",
       },
       {
-        name: "GitHub Dark Theme",
-        desc: "The color theme I run daily. It's familiar, legible, and easy on the eyes.",
-        icon: "simple-icons:github",
+        name: "Forest Night - Graphite",
+        desc: "My custom dark color theme. Deep graphite surfaces with calm teal and amber accents.",
+        icon: "hugeicons:paint-board",
         tag: "Theme",
       },
       {
@@ -46,7 +69,7 @@ const sections = [
       {
         name: "Headwind",
         desc: "Auto-sorts Tailwind classes on save. Keeps markup clean and consistent.",
-        icon: "lucide:wind",
+        icon: "hugeicons:wind",
         tag: "Extension",
       },
       {
@@ -58,13 +81,13 @@ const sections = [
       {
         name: "Auto Rename Tag",
         desc: "Renames matching HTML/JSX tags simultaneously. Saves a lot of tedious edits.",
-        icon: "lucide:tags",
+        icon: "hugeicons:tags",
         tag: "Extension",
       },
       {
         name: "Color Highlight",
         desc: "Highlights color codes with their actual color inline in the editor.",
-        icon: "lucide:palette",
+        icon: "hugeicons:paint-board",
         tag: "Extension",
       },
       {
@@ -88,26 +111,26 @@ const sections = [
       {
         name: "WhatFont",
         desc: "Browser extension for identifying fonts on any webpage instantly.",
-        icon: "lucide:type",
+        icon: "hugeicons:text",
         tag: "Browser Ext",
       },
       {
         name: "Page Ruler",
         desc: "Pixel-perfect measurements directly in the browser. Essential for UI work.",
-        icon: "lucide:ruler",
+        icon: "hugeicons:ruler",
         tag: "Browser Ext",
       },
       {
         name: "Page Screenshot",
         desc: "Full-page screenshots without any extra setup.",
-        icon: "lucide:camera",
+        icon: "hugeicons:camera-01",
         tag: "Browser Ext",
       },
     ],
   },
   {
     title: "Design Apps",
-    icon: "lucide:pen-tool",
+    icon: "hugeicons:pen-tool-01",
     items: [
       {
         name: "Figma",
@@ -131,12 +154,12 @@ const sections = [
   },
   {
     title: "Misc Apps",
-    icon: "lucide:smartphone",
+    icon: "hugeicons:smart-phone-01",
     items: [
       {
-        name: "Notion",
+        name: "Obsidian",
         desc: "My second brain. Years of notes, references, and ideas — all in one place.",
-        icon: "simple-icons:notion",
+        icon: "simple-icons:obsidian",
         tag: "Productivity",
       },
       {
@@ -146,9 +169,9 @@ const sections = [
         tag: "Music",
       },
       {
-        name: "BlackEx Player",
+        name: "Bitchord",
         desc: "Local music player for downloaded songs. Keeps the offline library organized.",
-        icon: "lucide:music-4",
+        icon: "arcticons:bitchord",
         tag: "Music",
       },
       {
@@ -164,15 +187,15 @@ const sections = [
         tag: "Anime",
       },
       {
-        name: "Mihon",
+        name: "Komikku",
         desc: "Manga reader on Android. Covers the bulk of my manga reading.",
-        icon: "lucide:book-open",
+        icon: "arcticons:komikku",
         tag: "Manga",
       },
       {
         name: "ReadEra",
         desc: "eBook and PDF reader on phone. Clean and no-nonsense reading experience.",
-        icon: "lucide:book-text",
+        icon: "hugeicons:book-02",
         tag: "Books",
       },
     ],
@@ -180,11 +203,11 @@ const sections = [
 ];
 ---
 
-<Layout>
+<Layout title="Uses | Gaurav Vala" description="Software, tools, and apps I use day-to-day for coding, design, and everything else.">
   <!-- Page Header -->
   <section class="py-8 lg:py-10">
-    <h1 class="text-4xl italic font-black text-custom-red">Uses</h1>
-    <p class="pt-4 text-lg lg:text-xl text-neutral-200">
+    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">Uses</h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
       A living list of the software, tools, and apps I use day-to-day — for
       coding, design, and everything else.
     </p>
@@ -197,10 +220,10 @@ const sections = [
         <section>
           {/* Section heading */}
           <div class="flex items-center gap-3 mb-6 mt-6">
-            <span class="flex items-center justify-center size-8 rounded-lg bg-neutral-800 border border-dashed border-neutral-700 text-custom-red">
+            <span class="flex items-center justify-center size-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-dashed border-neutral-300 dark:border-neutral-700 text-custom-red">
               <Icon icon={section.icon} width="16" height="16" client:load />
             </span>
-            <h2 class="text-2xl lg:text-3xl italic font-bold tracking-tight">
+            <h2 class="text-2xl lg:text-3xl font-bold tracking-tight">
               {section.title}
             </h2>
           </div>
@@ -208,10 +231,10 @@ const sections = [
           {/* Cards grid */}
           <div class="lg:space-y-6 space-y-4">
             {section.items.map((item) => (
-              <div class="group flex items-start gap-4 bg-neutral-900/40 hover:bg-neutral-900/60 transition-colors duration-300 rounded-2xl p-3 lg:p-5">
+              <div class="group flex items-start gap-4 bg-neutral-100/80 dark:bg-neutral-900/40 hover:bg-neutral-200/60 dark:hover:bg-neutral-900/60 border border-neutral-200/80 dark:border-transparent transition-colors duration-150 rounded-2xl p-3 lg:p-5">
                 {/* Icon */}
                 <div class="shrink-0 mt-0.5">
-                  <span class="flex items-center justify-center size-12 rounded-xl bg-neutral-950 border border-dashed border-neutral-800 text-neutral-300 group-hover:text-custom-red group-hover:border-custom-red/30 transition-colors duration-300 shadow-inner">
+                  <span class="flex items-center justify-center size-12 rounded-xl bg-white dark:bg-neutral-950 border border-dashed border-neutral-300 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300 group-hover:text-custom-red group-hover:border-custom-red/30 transition-colors duration-150 shadow-inner">
                     <Icon icon={item.icon} width="22" height="22" client:load />
                   </span>
                 </div>
@@ -219,14 +242,14 @@ const sections = [
                 {/* Content */}
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2.5 flex-wrap">
-                    <h3 class="text-white text-lg tracking-tight">
+                    <h3 class="text-neutral-900 dark:text-white text-lg tracking-tight">
                       {item.name}
                     </h3>
-                    <span class="text-[11px] font-mono tracking-tighter px-2 py-0.5 rounded-md bg-neutral-950 border border-neutral-800 text-neutral-400">
+                    <span class="text-[11px] font-mono tracking-tighter px-2 py-0.5 rounded-md bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400">
                       {item.tag}
                     </span>
                   </div>
-                  <p class="text-sm text-neutral-400 leading-relaxed">
+                  <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -236,46 +259,49 @@ const sections = [
 
           {/* Special Settings Block for Editor Section */}
           {section.title === "Editor + Browser" && (
-            <div class="mt-6 p-5 rounded-2xl bg-[#1e1e2e]/90 border border-dashed border-[#cba6f7]/20 shadow-lg">
-              <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-3">
-                <span class="text-sm font-mono text-neutral-400 flex items-center gap-2">
-                  <Icon
-                    icon="lucide:settings"
-                    width="16"
-                    height="16"
-                    client:load
-                  />
-                  settings.json
-                </span>
-                <span class="text-xs uppercase font-bold tracking-widest text-[#cba6f7]">
-                  VS Code
-                </span>
-              </div>
-              <pre class="overflow-x-auto text-[13.5px] leading-relaxed font-mono text-[#cdd6f4]">
-                <code>
-                  {`
-{
-  "workbench.colorTheme": "GitHub Dark",
-  "editor.fontFamily": "'Fira Code'",
-  "editor.fontLigatures": true,
-  "editor.lineHeight": 1.6,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
-  "window.zoomLevel": 1,
-  "workbench.iconTheme": "helium-icon-theme",
-  "editor.linkedEditing": true,
-  "editor.stickyScroll.scrollWithEditor": false,
-  "terminal.integrated.defaultProfile.windows": "Git Bash",
-  "git.autofetch": true,
-  "javascript.updateImportsOnFileMove.enabled": "always"
-}
-                  `}
-                </code>
-              </pre>
-            </div>
+            <pre data-lang="settings.json" class="mt-6!">
+              <code class="hljs" set:html={highlightedSettings} />
+            </pre>
           )}
         </section>
       ))
     }
   </div>
 </Layout>
+
+<script>
+  const copyIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+  const checkIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  function setupCodeBlocks() {
+    document.querySelectorAll("pre code.hljs").forEach((block) => {
+      const pre = block.parentElement;
+      if (!pre || pre.querySelector(".hljs-copy-btn")) return;
+
+      const btn = document.createElement("button");
+      btn.className = "hljs-copy-btn";
+      btn.setAttribute("aria-label", "Copy code");
+      btn.innerHTML = copyIcon + "<span>Copy</span>";
+
+      btn.addEventListener("click", async () => {
+        const text = block.textContent ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.innerHTML = checkIcon + "<span>Copied!</span>";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.innerHTML = copyIcon + "<span>Copy</span>";
+            btn.classList.remove("copied");
+          }, 2000);
+        } catch {
+          btn.textContent = "Error";
+        }
+      });
+
+      pre.appendChild(btn);
+    });
+  }
+
+  setupCodeBlocks();
+  document.addEventListener("astro:page-load", setupCodeBlocks);
+</script>
