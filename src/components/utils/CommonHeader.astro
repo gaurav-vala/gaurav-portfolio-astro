@@ -1,23 +1,55 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import { SITE, PERSONAL } from "../../config";
+import { SITE } from "../../config";
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: "website" | "article";
+  publishedAt?: string;
+  updatedAt?: string;
+  author?: string;
+  tags?: string[];
+  canonicalUrl?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
-  title = `${PERSONAL.name} | ${PERSONAL.role}`,
+  title = SITE.title,
   description = SITE.description,
   image = SITE.ogImage,
+  imageAlt = title,
+  imageWidth,
+  imageHeight,
+  type = "website",
+  publishedAt,
+  updatedAt,
+  author = SITE.author,
+  tags = [],
+  canonicalUrl,
+  noindex = false,
+  structuredData,
 } = Astro.props;
 
-// Use Astro.site for canonical URL mostly, but fallback to Astro.url for dynamic previews if needed
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || Astro.url);
+// Prefer an explicit canonical (e.g. original DEV.to article), otherwise self-reference.
+const canonicalURL = canonicalUrl
+  ? new URL(canonicalUrl, Astro.site || Astro.url)
+  : new URL(Astro.url.pathname, Astro.site || Astro.url);
 // Always try to use absolute URLs for OG images. `Astro.site` is absolute. If `image` is already an external absolute URL (e.g. from Hashnode), `new URL()` will correctly ignore the base.
 const ogImageURL = new URL(image, Astro.site || Astro.url);
+const isDefaultImage = image === SITE.ogImage;
+const ogImageWidth =
+  imageWidth ?? (isDefaultImage ? SITE.ogImageWidth : undefined);
+const ogImageHeight =
+  imageHeight ?? (isDefaultImage ? SITE.ogImageHeight : undefined);
+const ldJson = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, "\\u003c")
+  : null;
 ---
 
 <head>
@@ -25,23 +57,50 @@ const ogImageURL = new URL(image, Astro.site || Astro.url);
   <meta name="viewport" content="width=device-width" />
   <meta name="generator" content={Astro.generator} />
 
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a0a0a" />
 
   <title>{title}</title>
-  <meta name="title" content={title} />
   <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonicalURL.href} />}
+  {noindex && <meta name="robots" content="noindex, follow" />}
 
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.author} />
   <meta property="og:url" content={canonicalURL.href} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={ogImageURL.href} />
+  <meta property="og:image:alt" content={imageAlt} />
+  {ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)} />}
+  {ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)} />}
+  {type === "article" && publishedAt && (
+    <meta property="article:published_time" content={publishedAt} />
+  )}
+  {type === "article" && updatedAt && (
+    <meta property="article:modified_time" content={updatedAt} />
+  )}
+  {type === "article" && author && (
+    <meta property="article:author" content={author} />
+  )}
+  {type === "article" && tags.map((tag) => (
+    <meta property="article:tag" content={tag} />
+  ))}
 
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content={canonicalURL.href} />
-  <meta property="twitter:title" content={title} />
-  <meta property="twitter:description" content={description} />
-  <meta property="twitter:image" content={ogImageURL.href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content={SITE.twitterHandle} />
+  <meta name="twitter:creator" content={SITE.twitterHandle} />
+  <meta name="twitter:url" content={canonicalURL.href} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL.href} />
+  <meta name="twitter:image:alt" content={imageAlt} />
+
+  {ldJson && (
+    <script type="application/ld+json" is:inline set:html={ldJson} />
+  )}
 
   <script is:inline>
     (() => {

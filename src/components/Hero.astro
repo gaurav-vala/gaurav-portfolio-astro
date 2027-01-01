@@ -1,7 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import pfp from "../assets/images/pfp.webp";
 import IconTooltip from "@/components/utils/IconTooltip";
-import { PERSONAL, HERO, SOCIALS } from "../config";
+import { PERSONAL, HERO, SOCIALS, SITE } from "../config";
 
 const words = HERO.greeting.trim().split(" ");
 const lastWord = words.pop() ?? "";
@@ -22,10 +23,19 @@ const leadingText = words.join(" ");
       <!-- Portrait Cell -->
       <div class="lg:col-span-5 p-4 sm:p-6 lg:border-r border-b lg:border-b-0 border-dashed border-neutral-300 dark:border-neutral-800 flex items-center justify-center">
         <div class="group relative aspect-[4/3] lg:aspect-square w-full overflow-hidden rounded-xl border border-black/10 dark:border-white/10 shadow-sm">
-          <img
-            src={pfp.src}
+          <Image
+            src={pfp}
+            alt={`Portrait of ${SITE.author}`}
+            width={900}
+            height={900}
+            widths={[360, 540, 720, 900]}
+            sizes="(min-width: 1024px) 340px, (min-width: 640px) calc(100vw - 96px), 90vw"
+            format="webp"
+            quality={80}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
             class="size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            alt={PERSONAL.name}
           />
         </div>
       </div>

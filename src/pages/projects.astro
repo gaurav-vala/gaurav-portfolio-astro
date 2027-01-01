@@ -2,12 +2,50 @@
 import { TECH_ICONS } from "@/components/tech-icons";
 import TechIconComponent from "@/components/TechIconComponent";
 import { buttonVariants } from "@/components/ui/button";
+import { SITE } from "@/config";
 import { projectList } from "@/data/projects";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "@iconify/react";
+
+const homeUrl = new URL(SITE.website).href;
+const pageUrl = new URL("projects/", SITE.website).href;
+const personId = `${homeUrl}#person`;
+const websiteId = `${homeUrl}#website`;
+const description = "Selected web applications and experiments built by Gaurav Vala.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Person", "@id": personId, name: SITE.author, url: homeUrl },
+    { "@type": "WebSite", "@id": websiteId, name: SITE.author, url: homeUrl, inLanguage: "en" },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+        { "@type": "ListItem", position: 2, name: "Projects", item: pageUrl },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Projects | Gaurav Vala",
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    },
+  ],
+};
 ---
 
-<Layout title="Projects | Gaurav Vala" description="Selected web applications and experiments built by Gaurav Vala.">
+<Layout
+  title="Projects | Gaurav Vala"
+  description={description}
+  structuredData={structuredData}
+>
   <section class="py-8 lg:py-10">
     <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">My Projects</h1>
     <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
@@ -21,7 +59,7 @@ import { Icon } from "@iconify/react";
       {
         projectList.map((project) => (
           <div class="pb-5 bg-neutral-100/80 dark:bg-neutral-900/40 border border-neutral-200/80 dark:border-0 p-4 rounded-2xl">
-            <h3 class="font-inter text-xl lg:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{project.projectName}</h3>
+            <h2 class="font-inter text-xl lg:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">{project.projectName}</h2>
             {project.projectTech.length > 0 && (
               <>
                 <div class="pt-3 flex flex-wrap gap-1.5 lg:gap-3">

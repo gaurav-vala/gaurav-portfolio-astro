@@ -1,14 +1,63 @@
 ---
 import { BlogsList } from "@/components/utils/BlogsList";
+import { SITE } from "@/config";
 import { getBlogPosts } from "@/lib/blogs";
 import Layout from "@/layouts/Layout.astro";
 
 const posts = await getBlogPosts(50);
+
+const homeUrl = new URL(SITE.website).href;
+const pageUrl = new URL("blogs/", SITE.website).href;
+const personId = `${homeUrl}#person`;
+const websiteId = `${homeUrl}#website`;
+const description =
+  "Articles and notes by Gaurav Vala on web development, full-stack engineering, TypeScript, React, Astro, and building fast, thoughtful products.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Person", "@id": personId, name: SITE.author, url: homeUrl },
+    { "@type": "WebSite", "@id": websiteId, name: SITE.author, url: homeUrl, inLanguage: "en" },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+        { "@type": "ListItem", position: 2, name: "Blogs", item: pageUrl },
+      ],
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Blogs | Gaurav Vala",
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      mainEntity: { "@id": `${pageUrl}#blog` },
+    },
+    {
+      "@type": "Blog",
+      "@id": `${pageUrl}#blog`,
+      url: pageUrl,
+      name: "Blogs",
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+  ],
+};
 ---
 
 <Layout
   title="Blogs | Gaurav Vala"
-  description="Articles and notes by Gaurav Vala."
+  description={description}
+  structuredData={structuredData}
 >
   <section class="py-8 lg:py-10">
     <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">

@@ -2,7 +2,7 @@
 import { getBlogPosts, getBlogPost, type SinglePost } from "@/lib/blogs";
 import { extractBlogSections } from "@/lib/sanitize-blog";
 import Layout from "@/layouts/Layout.astro";
-import { PERSONAL } from "@/config";
+import { SITE } from "@/config";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 
 export async function getStaticPaths() {
@@ -25,29 +25,218 @@ const { postid } = Astro.params;
 const post = Astro.props.post || (postid ? await getBlogPost(postid) : null);
 
 if (!post) {
-  return Astro.redirect("/blogs");
+  return Astro.redirect("/blogs/");
 }
 
 const { cleanedHtml, sections } = post.content?.html
   ? extractBlogSections(post.content.html)
   : { cleanedHtml: "", sections: [] };
+
+const MAX_META_DESCRIPTION_LENGTH = 155;
+
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  hellip: "\u2026",
+  mdash: "\u2014",
+  ndash: "\u2013",
+  lsquo: "\u2018",
+  rsquo: "\u2019",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  copy: "\u00a9",
+  reg: "\u00ae",
+  trade: "\u2122",
+  middot: "\u00b7",
+  times: "\u00d7",
+};
+
+function decodeHtmlEntities(text: string): string {
+  return text.replace(
+    /&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi,
+    (match, entity: string) => {
+      if (entity[0] === "#") {
+        const isHex = entity[1]?.toLowerCase() === "x";
+        const codePoint = parseInt(
+          entity.slice(isHex ? 2 : 1),
+          isHex ? 16 : 10,
+        );
+        if (
+          Number.isFinite(codePoint) &&
+          codePoint > 0 &&
+          codePoint <= 0x10ffff
+        ) {
+          try {
+            return String.fromCodePoint(codePoint);
+          } catch {
+            return match;
+          }
+        }
+        return match;
+      }
+      return NAMED_ENTITIES[entity.toLowerCase()] ?? match;
+    },
+  );
+}
+
+function truncateMetaDescription(
+  text: string,
+  maxLength = MAX_META_DESCRIPTION_LENGTH,
+): string {
+  if (text.length <= maxLength) return text;
+
+  const ellipsis = "\u2026";
+  const limit = Math.max(1, maxLength - ellipsis.length);
+  let slice = text.slice(0, limit);
+
+  const lastWhitespace = slice.lastIndexOf(" ");
+  if (lastWhitespace >= Math.floor(limit * 0.6)) {
+    slice = slice.slice(0, lastWhitespace);
+  }
+
+  const trimmed = slice.replace(/[\s.,;:!?\u2026-]+$/u, "");
+  return `${trimmed || text.slice(0, limit).trim()}${ellipsis}`;
+}
+
+function buildMetaDescription(singlePost: SinglePost, postTags: string[]): string {
+  const rawDescription = singlePost.subtitle || singlePost.description || "";
+  const cleaned = decodeHtmlEntities(rawDescription.replace(/<[^>]*>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const fallbackTags = postTags.slice(0, 3).join(", ");
+  const fallback = fallbackTags
+    ? `${singlePost.title} \u2014 notes on ${fallbackTags} by ${SITE.author}.`
+    : `${singlePost.title} \u2014 a blog post by ${SITE.author} on full-stack development and web engineering.`;
+
+  return truncateMetaDescription(cleaned || fallback);
+}
+
+const tags = (post.tags || []).map((tag) => tag.trim()).filter(Boolean);
+const authorName = post.author?.name || SITE.author;
+const metaDescription = buildMetaDescription(post, tags);
+
+const siteUrl = new URL("/", SITE.website).href;
+const selfUrl = new URL(Astro.url.pathname, SITE.website).href;
+const canonicalUrl = post.url ? new URL(post.url, SITE.website).href : selfUrl;
+
+const coverImageUrl = post.coverImage?.url;
+const coverWidthMatch = coverImageUrl?.match(/\bwidth=(\d+)/i);
+const coverHeightMatch = coverImageUrl?.match(/\bheight=(\d+)/i);
+const coverWidth = coverWidthMatch ? Number(coverWidthMatch[1]) : undefined;
+const coverHeight = coverHeightMatch ? Number(coverHeightMatch[1]) : undefined;
+const absoluteImageUrl = new URL(coverImageUrl || SITE.ogImage, SITE.website).href;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: metaDescription,
+    image: absoluteImageUrl,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: {
+      "@type": "Person",
+      name: authorName,
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Person",
+      name: SITE.author,
+      url: siteUrl,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+    url: canonicalUrl,
+    ...(tags.length > 0 ? { keywords: tags.join(", ") } : {}),
+    inLanguage: "en",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blogs",
+        item: new URL("/blogs/", SITE.website).href,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.title,
+        item: canonicalUrl,
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title={`${post.title} | ${PERSONAL.name}'s Blog`}
-  description={post.subtitle || "Read my latest blog post here."}
-  image={post.coverImage?.url || "/og-image.webp"}
+  title={`${post.title} | ${SITE.author}`}
+  description={metaDescription}
+  image={coverImageUrl || SITE.ogImage}
+  imageAlt={post.title}
+  imageWidth={coverWidth}
+  imageHeight={coverHeight}
+  type="article"
+  publishedAt={post.publishedAt}
+  updatedAt={post.updatedAt}
+  author={authorName}
+  tags={tags}
+  canonicalUrl={canonicalUrl}
+  structuredData={structuredData}
 >
   <article
     id="post-overview"
     class="py-10 max-w-full overflow-hidden"
     transition:name={`post-${post.id}`}
   >
+    <a
+      href="/blogs/"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-custom-red dark:hover:text-custom-red transition-colors mb-6"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m12 19-7-7 7-7"></path>
+        <path d="M19 12H5"></path>
+      </svg>
+      Back to all posts
+    </a>
+
     {
-      post.coverImage?.url && (
+      coverImageUrl && (
         <img
-          src={post.coverImage.url}
+          src={coverImageUrl}
           alt={post.title}
+          width={coverWidth}
+          height={coverHeight}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
           class="w-full rounded-xl mb-8 max-h-96 object-cover shadow-xl border border-black/10 dark:border-white/5"
         />
       )
@@ -71,22 +260,28 @@ const { cleanedHtml, sections } = post.content?.html
           post.author?.profilePicture && (
             <img
               src={post.author.profilePicture}
-              alt={post.author.name}
+              alt=""
+              width="40"
+              height="40"
+              loading="lazy"
+              decoding="async"
               class="w-10 h-10 rounded-full object-cover border border-black/10 dark:border-white/10"
             />
           )
         }
         <div>
-          <p class="font-semibold text-neutral-900 dark:text-white">{post.author?.name}</p>
+          <p class="font-semibold text-neutral-900 dark:text-white">{authorName}</p>
           <p>
-            {
-              new Date(post.publishedAt).toLocaleDateString("en-us", {
-                weekday: "long",
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-              })
-            }
+            <time dateTime={post.publishedAt}>
+              {
+                new Date(post.publishedAt).toLocaleDateString("en-us", {
+                  weekday: "long",
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })
+              }
+            </time>
           </p>
         </div>
       </div>

@@ -26,7 +26,12 @@ export function cleanBlogHtml(html: string): string {
     .replace(
       /<button\b[^>]*class=["']*(?:highlight-action|fullscreen)[^"']*["'][^>]*>[\s\S]*?<\/button>/gi,
       "",
-    );
+    )
+    // Demote imported <h1> headings to <h2> so each post page keeps a single
+    // page-level <h1>. This runs before heading counting/id generation so the
+    // demoted headings are tracked and receive ids like regular <h2> headings.
+    .replace(/<h1(\s[^>]*)?>/gi, (_match, attrs = "") => `<h2${attrs}>`)
+    .replace(/<\/h1\s*>/gi, "</h2>");
 }
 
 function decodeHtmlEntities(text: string): string {

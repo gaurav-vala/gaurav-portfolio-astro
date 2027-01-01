@@ -22,7 +22,7 @@ export const BlogsList = ({ posts }: BlogsListProps) => {
                 <li className="py-1" key={post.id}>
                     <a
                         className="group flex items-center justify-between hover:text-custom-red transition-[color,transform] duration-150 ease-out active:scale-[0.99]"
-                        href={`/posts/${post.slug}`}
+                        href={`/posts/${post.slug}/`}
                         style={{ viewTransitionName: `post-${post.id}` }}
                     >
                         <p>

@@ -1,8 +1,13 @@
 export const SITE = {
   website: "https://gauravvala.vercel.app/", // replace this with your deployed domain
-  title: "Gaurav Vala - Portfolio",
-  description: "A minimal, responsive portfolio.",
-  ogImage: "/og-image.webp",
+  author: "Gaurav Vala",
+  title: "Gaurav Vala | Full Stack Developer",
+  description:
+    "Full-stack developer building fast, thoughtful web products with Astro, React, Next.js, and TypeScript. Projects, writing, and experience by Gaurav Vala.",
+  ogImage: "/og-image.png",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  twitterHandle: "@hokoridev",
 };
 
 export const PERSONAL = {
