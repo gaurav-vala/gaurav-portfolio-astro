@@ -21,7 +21,9 @@ export interface SinglePost {
   id: string;
   title: string;
   subtitle?: string;
+  description?: string;
   publishedAt: string;
+  updatedAt?: string;
   coverImage?: {
     url: string;
   };
@@ -33,9 +35,65 @@ export interface SinglePost {
     html: string;
   };
   slug?: string;
+  tags?: string[];
+  url?: string;
 }
 
 const fullMap = fullPostsCache as Record<string, SinglePost>;
+
+/**
+ * Derive the canonical DEV.to URL for a post when no explicit url is stored.
+ */
+function deriveDevtoUrl(slug?: string): string | undefined {
+  const cleanSlug = slug?.trim().replace(/^\/+|\/+$/g, "");
+  if (!cleanSlug || !DEVTO.username) return undefined;
+  return `https://dev.to/${DEVTO.username}/${cleanSlug}`;
+}
+
+/**
+ * DEV.to returns tag_list as an array in list responses and as a
+ * comma-separated string in single-article responses. Normalize both.
+ */
+function normalizeTags(value: unknown): string[] {
+  const raw = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : [];
+  return raw.map((tag) => String(tag).trim()).filter(Boolean);
+}
+
+function findCachedPostSummary(slug?: string): BlogPost | undefined {
+  if (!slug) return undefined;
+  const cached = cachedPosts as BlogPost[];
+
+  const exact = cached.find((post) => post.slug === slug);
+  if (exact) return exact;
+
+  const normalized = slug.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!normalized) return undefined;
+  return cached.find(
+    (post) => post.slug.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized,
+  );
+}
+
+/**
+ * Cached full posts only contain content/author metadata, so merge in the
+ * canonical URL and tags from the cached article index (or derive the DEV.to
+ * original URL deterministically from the slug).
+ */
+function enrichCachedPost(post: SinglePost, fallbackSlug?: string): SinglePost {
+  const slug = post.slug || fallbackSlug;
+  const summary =
+    findCachedPostSummary(slug) || findCachedPostSummary(fallbackSlug);
+
+  return {
+    ...post,
+    slug,
+    url: post.url || summary?.url || deriveDevtoUrl(slug),
+    tags: post.tags?.length ? normalizeTags(post.tags) : normalizeTags(summary?.tags),
+  };
+}
 
 /**
  * Fetch all blog posts.
@@ -61,7 +119,7 @@ export async function getBlogPosts(count = 50): Promise<BlogPost[]> {
               url: a.cover_image || a.social_image || "",
             },
             readingTime: a.reading_time_minutes,
-            tags: a.tag_list || [],
+            tags: normalizeTags(a.tag_list),
             url: a.url,
           }));
         }
@@ -103,7 +161,12 @@ export async function getBlogPosts(count = 50): Promise<BlogPost[]> {
   }
 
   // 3. Fallback to cached articles
-  return (cachedPosts as BlogPost[]).slice(0, count);
+  return (cachedPosts as BlogPost[])
+    .slice(0, count)
+    .map((post) => ({
+      ...post,
+      url: post.url || deriveDevtoUrl(post.slug),
+    }));
 }
 
 /**
@@ -115,7 +178,7 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
 
   // 1. Exact match in local cache
   if (fullMap[slug]) {
-    return fullMap[slug];
+    return enrichCachedPost(fullMap[slug], slug);
   }
 
   // 2. Normalized match in local cache (ignoring punctuation/case differences)
@@ -123,7 +186,7 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
   for (const [key, post] of Object.entries(fullMap)) {
     const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, "");
     if (normalizedKey === normalizedTarget) {
-      return post;
+      return enrichCachedPost(post, slug);
     }
   }
 
@@ -136,11 +199,14 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
       if (response.ok) {
         const article = await response.json();
         if (article?.id) {
+          const articleSlug = article.slug || slug;
           return {
             id: String(article.id),
             title: article.title,
             subtitle: article.description,
+            description: article.description,
             publishedAt: article.published_at,
+            updatedAt: article.edited_at || article.published_at,
             coverImage: {
               url: article.cover_image || article.social_image || "",
             },
@@ -151,7 +217,9 @@ export async function getBlogPost(slug: string): Promise<SinglePost | null> {
             content: {
               html: article.body_html || `<p>${article.description}</p>`,
             },
-            slug: article.slug,
+            slug: articleSlug,
+            tags: normalizeTags(article.tag_list),
+            url: article.url || deriveDevtoUrl(articleSlug),
           };
         }
       }

@@ -4,9 +4,47 @@ import Layout from "@/layouts/Layout.astro";
 import { experiences } from "@/data/workexperience";
 import { TECH_ICONS } from "@/components/tech-icons";
 import TechIconComponent from "@/components/TechIconComponent";
+import { SITE } from "@/config";
+
+const homeUrl = new URL(SITE.website).href;
+const pageUrl = new URL("experience/", SITE.website).href;
+const personId = `${homeUrl}#person`;
+const websiteId = `${homeUrl}#website`;
+const description = "Professional work experience and roles of Gaurav Vala.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Person", "@id": personId, name: SITE.author, url: homeUrl },
+    { "@type": "WebSite", "@id": websiteId, name: SITE.author, url: homeUrl, inLanguage: "en" },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+        { "@type": "ListItem", position: 2, name: "Experience", item: pageUrl },
+      ],
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: "Experience | Gaurav Vala",
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": websiteId },
+      about: { "@id": personId },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    },
+  ],
+};
 ---
 
-<Layout title="Experience | Gaurav Vala" description="Professional work experience and roles of Gaurav Vala.">
+<Layout
+  title="Experience | Gaurav Vala"
+  description={description}
+  structuredData={structuredData}
+>
   <section class="py-8 lg:py-10">
     <h1 class="text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">Experience</h1>
     <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
@@ -20,9 +58,9 @@ import TechIconComponent from "@/components/TechIconComponent";
         <div class="bg-neutral-100/80 dark:bg-neutral-900/40 rounded-2xl border border-neutral-200/80 dark:border-0!">
           <div class="p-4! items-center flex justify-between">
             <div>
-              <h3 class="font-inter! font-semibold text-base lg:text-lg text-neutral-900 dark:text-neutral-100">
+              <h2 class="font-inter! font-semibold text-base lg:text-lg text-neutral-900 dark:text-neutral-100">
                 {experience.companyName}
-              </h3>
+              </h2>
               <p class="font-mono text-xs lg:text-sm uppercase text-neutral-600 dark:text-neutral-400">
                 {experience.companyDesignation}
               </p>

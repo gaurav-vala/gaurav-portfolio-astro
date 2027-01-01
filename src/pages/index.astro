@@ -4,15 +4,57 @@ import Experience from "@/components/Experience.astro";
 import Projects from "@/components/Projects.astro";
 import Skills from "@/components/Skills.astro";
 import Github from "@/components/utils/Github";
+import { PERSONAL, SITE, SOCIALS } from "@/config";
+import { skillsList } from "@/data/skills";
 import Hero from "../components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
+
+const siteUrl = new URL(SITE.website).href;
+const personId = new URL("#person", siteUrl).href;
+const websiteId = new URL("#website", siteUrl).href;
+
+const sameAs = SOCIALS.map((social) => social.link).filter(
+    (link) =>
+        /^https?:\/\//i.test(link) &&
+        !link.includes("drive.google.com") &&
+        !link.includes("/resume"),
+);
+
+const homeStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Person",
+            "@id": personId,
+            name: SITE.author,
+            alternateName: PERSONAL.name,
+            url: siteUrl,
+            jobTitle: PERSONAL.role,
+            description: PERSONAL.bio,
+            email: PERSONAL.contactEmail,
+            image: new URL(SITE.ogImage, siteUrl).href,
+            sameAs,
+            knowsAbout: skillsList,
+        },
+        {
+            "@type": "WebSite",
+            "@id": websiteId,
+            name: SITE.author,
+            url: siteUrl,
+            description: SITE.description,
+            inLanguage: "en",
+            author: { "@id": personId },
+            publisher: { "@id": personId },
+        },
+    ],
+};
 ---
 
-<Layout>
+<Layout structuredData={homeStructuredData}>
     <Hero />
     <Skills />
     <Projects />
     <Experience />
     <Blogs />
-    <Github client:only />
+    <Github client:visible />
 </Layout>

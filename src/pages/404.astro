@@ -1,0 +1,52 @@
+---
+import Layout from "@/layouts/Layout.astro";
+
+const links = [
+  { label: "Home", href: "/", description: "Back to the start" },
+  { label: "Projects", href: "/projects/", description: "Things I've built" },
+  { label: "Blogs", href: "/blogs/", description: "Notes and articles" },
+  { label: "Experience", href: "/experience/", description: "Where I've worked" },
+  { label: "Uses", href: "/uses/", description: "Tools I use daily" },
+];
+---
+
+<Layout
+  title="404 | Gaurav Vala"
+  description="The page you're looking for doesn't exist or has been moved. Explore Gaurav Vala's projects, writing, experience, and uses instead."
+  noindex={true}
+>
+  <section class="container max-w-4xl py-16">
+    <p class="font-mono text-sm tracking-tight text-custom-red">404</p>
+    <h1 class="pt-2 text-3xl lg:text-4xl font-bold tracking-tight text-custom-red">
+      Page not found
+    </h1>
+    <p class="pt-4 text-lg lg:text-xl text-neutral-600 dark:text-neutral-200">
+      The page you're looking for doesn't exist, or it may have been moved.
+      Here are a few places you can go instead.
+    </p>
+
+    <nav aria-label="Helpful links" class="pt-8">
+      <ul class="flex flex-wrap gap-3">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                title={link.description}
+                class="group inline-flex items-center gap-2 rounded-xl border border-neutral-200/80 bg-neutral-100/80 px-4 py-2 text-sm font-medium text-neutral-800 transition-colors duration-150 hover:border-custom-red/30 hover:text-custom-red dark:border-neutral-800 dark:bg-neutral-900/40 dark:text-neutral-200"
+              >
+                <span>{link.label}</span>
+                <span
+                  aria-hidden="true"
+                  class="text-neutral-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-custom-red dark:text-neutral-500"
+                >
+                  →
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
+</Layout>

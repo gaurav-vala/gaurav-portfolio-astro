@@ -34,9 +34,12 @@ function filterLastEightMonths(contributions: ContributionItem[]): ContributionI
   return sorted.slice(-244);
 }
 
-const initialContributions = filterLastEightMonths(
-  fallback.contributions as ContributionItem[],
+// Deterministic initial state so SSR output and the first client render match
+// regardless of the date. The rolling 8-month window is applied after mount.
+const fallbackContributions = [...(fallback.contributions as ContributionItem[])].sort(
+  (a, b) => a.date.localeCompare(b.date),
 );
+const initialContributions = fallbackContributions.slice(-244);
 const initialTotal = initialContributions.reduce((sum, item) => sum + item.count, 0);
 
 export default function Github() {
@@ -47,11 +50,9 @@ export default function Github() {
     initialTotal,
   );
   const [hasError, setHasError] = useState(false);
-  const [isDark, setIsDark] = useState(() =>
-    typeof document !== "undefined"
-      ? document.documentElement.classList.contains("dark")
-      : true,
-  );
+  // Start with the default dark theme so SSR and first client render match;
+  // the effect below syncs the real theme after mount.
+  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const updateTheme = () =>
@@ -63,6 +64,12 @@ export default function Github() {
       attributeFilter: ["class"],
     });
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const recent = filterLastEightMonths(fallbackContributions);
+    setContributions(recent);
+    setTotalContributions(recent.reduce((sum, item) => sum + item.count, 0));
   }, []);
 
   useEffect(() => {

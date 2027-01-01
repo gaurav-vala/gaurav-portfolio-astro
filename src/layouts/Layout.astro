@@ -10,14 +10,55 @@ interface Props {
     title?: string;
     description?: string;
     image?: string;
+    imageAlt?: string;
+    imageWidth?: number;
+    imageHeight?: number;
+    type?: "website" | "article";
+    publishedAt?: string;
+    updatedAt?: string;
+    author?: string;
+    tags?: string[];
+    canonicalUrl?: string;
+    noindex?: boolean;
+    structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, image } = Astro.props;
+const {
+    title,
+    description,
+    image,
+    imageAlt,
+    imageWidth,
+    imageHeight,
+    type,
+    publishedAt,
+    updatedAt,
+    author,
+    tags,
+    canonicalUrl,
+    noindex,
+    structuredData,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" class="dark">
-    <CommonHeader title={title} description={description} image={image} />
+    <CommonHeader
+        title={title}
+        description={description}
+        image={image}
+        imageAlt={imageAlt}
+        imageWidth={imageWidth}
+        imageHeight={imageHeight}
+        type={type}
+        publishedAt={publishedAt}
+        updatedAt={updatedAt}
+        author={author}
+        tags={tags}
+        canonicalUrl={canonicalUrl}
+        noindex={noindex}
+        structuredData={structuredData}
+    />
     <body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-white transition-colors duration-200">
         <div class="container mx-auto px-5">
             <TooltipProvider closeDelay={200}>
